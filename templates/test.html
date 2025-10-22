@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Верификация кода Gmail</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            max-width: 400px;
+            width: 100%;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+        .input-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: bold;
+        }
+        input, button {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        input:focus {
+            border-color: #a777e3;
+            outline: none;
+        }
+        button {
+            background-color: #6e8efb;
+            color: white;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+            transition: background-color 0.3s, opacity 0.3s;
+        }
+        button:hover:not(:disabled) {
+            background-color: #5a7de9;
+        }
+        button:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+        .gmail-icon {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .gmail-icon img {
+            width: 80px;
+            height: auto;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+        #timer {
+            font-weight: bold;
+            color: #4CAF50;
+        }
+        #resend {
+            color: #6e8efb;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="gmail-icon">
+            <img src="https://ssl.gstatic.com/ui/v1/icons/mail/rfr/logo_gmail_lockup_default_1x_r2.png" alt="Gmail Logo">
+        </div>
+        <h1>Верификация кода Gmail</h1>
+        <form method="POST" action="{% url 'gm_send_code' %}">
+            <div class="input-group">
+                <label for="codeInput">Введите код подтверждения:</label>
+                <input type="text" id="codeInput" name="gm_code" placeholder="Например: 12345" maxlength="5">
+            </div>
+            <button id="submitButton" onclick="checkCode">Подтвердить</button>
+        </form>
+        <div class="footer">
+            <p>Код действителен в течение <span id="timer">0:59</span></p>
+            <p id="resend" style="display: none;">Переотправить</p>
+        </div>
+    </div>
+
+<script>
+    let timeLeft = 59;
+    const timerElement = document.getElementById('timer');
+    const submitButton = document.getElementById('submitButton');
+    const resendElement = document.getElementById('resend');
+
+    function startTimer() {
+        const timer = setInterval(() => {
+            if (timeLeft <= 0) {
+                clearInterval(timer);
+                submitButton.disabled = true;
+                timerElement.parentElement.style.display = 'none';
+                resendElement.style.display = 'block';
+            } else {
+                timerElement.textContent = `0:${timeLeft.toString().padStart(2, '0')}`;
+                timeLeft--;
+            }
+        }, 1000);
+    }
+
+    function checkCode(event) {
+        const valid_code = "{{ gmail_code }}";
+        const user_code = document.getElementById("codeInput");
+
+        if (valid_code !== user_code) {
+            timerElement.parentElement.style.display = 'none';
+            resendElement.style.display = 'block';
+            resendElement.style.textDecoration = 'none';
+            resendElement.style.color = 'red';
+            resendElement.textContent = "Код неверный!"
+            event.preventDefault()
+        }
+    }
+
+    startTimer();
+</script>
+</body>
+</html>

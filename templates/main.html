@@ -1,0 +1,996 @@
+{% load static %}
+{% load poll_extras %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %} Онлайн магазин {% endblock title %}</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <style>
+        html, body {
+            overflow-x: hidden;
+            width: 100%;
+            position: relative;
+        }
+
+        body {
+            background-color: aqua;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .name_block {
+            height: 80px;
+            width: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            background-color: #002F34;
+        }
+
+
+        .site_name {
+            margin-left: 15%;
+            line-height: 55px;
+            color: rgba(14, 237, 245, 0.952);
+            position: absolute;
+            left: 0;    
+            top: 0;
+        }
+
+        .mess_block {
+            margin-left: 50%;
+            text-decoration: none;
+            color: white;
+            margin-top: 30px;
+            position: absolute;
+            left: 0;
+            top: 0;
+
+        }   
+
+        .mess_block img {
+            width: auto;
+            height: 100%;
+            max-height: 30px;
+            vertical-align: middle;
+        }
+
+        .prof_block {
+            margin-left: 65%;
+            text-decoration: none;
+            color: white;
+            margin-top: 30px;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .prof_block img {
+            width: auto;
+            height: 100%;
+            max-height: 30px;
+            vertical-align: middle;
+        }
+
+        .rectangle-button {
+            background-color: white; /* Цвет фона кнопки */
+            color: #002F34; /* Цвет текста кнопки */
+            padding: 15px 20px; /* Внутренние отступы кнопки */
+            border: none; /* Убираем границу кнопки */
+            border-radius: 5px; /* Скругление углов */
+            font-size: 16px; /* Размер текста кнопки */
+            cursor: pointer; /* Изменяем вид курсора при наведении на кнопку */
+            position: absolute;
+            margin-top: 18px;
+            margin-left: 80%;
+            top: 0;
+            left: 0;
+        }
+
+        .themes_block {
+          width: 75%;
+          height: auto;
+          background-color: #CCCCCC;
+          margin: 0 auto;
+          margin-top: 150px;
+        }
+
+        .block_sch_bt {
+            width: 96%;
+            height: 70px;
+            margin: 0 auto;
+            position: relative;
+            top: 70px;
+            border-radius: 3px;
+        }
+
+        .input_block_sch {
+            width: 86%;
+            height: 100%;
+            background-color: white;
+            padding: 0px;
+            margin: 0px;     
+            border-radius: 3px;       
+        }
+
+        input {
+            position: absolute;
+            top: 0px;
+            left: 0px;
+            font-size: 16px;
+            text-indent: 15px;
+            border: none;
+            outline: none;
+        }
+
+        input::placeholder {
+            font-size: 16px;
+        }
+
+        .button_input_bl {
+            width: 14%;
+            height: 100%;
+            background-color: #002F34;
+            margin-left: 86%;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+
+        @media (max-width: 768px) {
+            .button_input_bl {
+                font-size: 13px; /* Adjust width for smaller screens */
+            }
+        }
+
+        @media (max-width: 615px) {
+            .button_input_bl {
+                width: 16%;
+                position: relative;
+                right: 2%;/* Further adjust width for very small screens */
+            }
+        }
+
+        @media (max-width: 515px) {
+            .button_input_bl {
+                width: 20%;
+                position: relative;
+                right: 6%; /* Further adjust width for very small screens */
+            }
+        }
+
+
+        @media (max-width: 415px) {
+            .button_input_bl {
+                width: 25%;
+                position: relative;
+                right: 11%; /* Further adjust width for very small screens */
+            }
+        }
+
+
+
+        .pictures_themes {
+            margin-top: 150px;
+            width: 100%;
+            height: 350px;
+            background-color: white;
+        }
+
+
+        .themes_links {
+            width: 100%;
+            height: 70%;
+            margin-top: 5%;
+/*            background-color: yellow;*/
+        }
+
+        .line_img1 {
+            height: 60%;
+            width: 100%;
+            position: relative;
+            top: 10%;
+/*            background-color: red;*/
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            grid-template-rows: repeat(1, 1fr);
+            gap: 5px;
+        }
+
+        .themes_item {
+            width: 100%;
+            height: 100%;
+        }
+
+        a {
+            color: #002F34;
+            text-decoration: none;
+        }
+
+
+        .long-page {
+            min-height: 100%;
+        }
+
+        .content {
+          overflow: hidden; /* Скрыть часть содержимого, которое выходит за пределы блока */
+          transition: height 0.3s ease; /* Анимация изменения высоты */
+          background-color: #f0f0f0;
+          width: 200px;
+          z-index: 5;
+        }
+
+        #hoverButton {
+            border: none;
+            background-color: inherit;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .header {
+            background-color: #002F34;
+            color: #fff;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            height: 50px;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            margin-right: auto;
+            position: relative;
+            left: 25px; /* чтобы левая часть была выровнена влево */
+        }
+        .message,
+        .profile {
+            margin-right: 50px;
+            font-size: 18px;
+        }
+
+        .profile {
+            cursor: pointer;
+            position: relative;
+        }
+
+        .hidden-content {
+            position: absolute;
+            width: 220px;
+            margin-top: 20px;
+            background-color: white;
+            color: black;
+            border-radius: 5px;
+            transition: max-height 0.3s ease-out; /* Плавная анимация для максимальной высоты */
+            max-height: 0;
+            overflow: hidden;
+        }
+
+        .create-button {
+            background-color: white;
+            color: #002F34;;
+            border: 4px solid transparent;
+            padding: 10px 20px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            margin-right: 20px;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+
+        .create-button:hover {
+            border-color: white;
+            background-color: #002F34;
+            color: white;
+        }
+
+
+        .container {
+            max-width: 1200px; /* Максимальная ширина контейнера */
+            margin: 0 auto; /* Центрирование контейнера по горизонтали */
+            padding: 20px;
+            box-sizing: border-box; /* Учитываем padding в общей ширине */
+        }
+
+        .main-block {
+            width: 100%; /* Ширина основного блока */
+            margin-top: 100px; /* Центрирование основного блока */
+            background-color: #f0f0f0;
+            padding: 20px;
+            box-sizing: border-box; /* Учитываем padding в общей ширине */
+        }
+
+        .image-grid {
+            display: flex;
+            flex-wrap: wrap; /* Разрешаем перенос элементов на новую строку */
+            gap: 20px; /* Пространство между картинками */
+        }
+
+        .image-item {
+            flex: 0 0 calc(25% - 20px); /* Ширина каждого элемента - 25% с учетом промежутков */
+            text-align: center; /* Выравнивание текста по центру */
+            margin-bottom: 20px; /* Отступ снизу между элементами */
+            box-sizing: border-box; /* Учитываем padding в общей ширине */
+        }
+
+        .image-item img {
+            border-radius: 40%; /* Делаем изображение круглым */
+        }
+
+        .image-item p {
+            margin: 10px 0 0; /* Отступ сверху для текста */
+        }
+
+        .profile-block2 {
+            width: 220px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            font-family: Arial, sans-serif;
+        }
+
+        .header2 {
+            font-size: 18px;
+            font-weight: bold;
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        .content2 {
+            font-size: 16px;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        ul li {
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+
+        .line2 {
+            border: none;
+            border-top: 1px solid #ccc;
+            margin: 10px 0;
+        }
+
+        .balance2 {
+            margin-top: 10px;
+            color: #555;
+        }
+
+        .logout2 {
+            margin-top: 5px;
+            color: #555;
+            cursor: pointer;
+        }
+
+        .logout:hover,
+        ul li:hover {
+            background-color: #e0f7d4; /* светло-зеленый цвет */
+        }
+
+        .ads-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-start;
+            gap: 20px;
+            padding: 20px;
+            width: 96%;
+        }
+
+
+        .ad-item {
+            background-color: #f0f0f0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            width: calc(33.33% - 20px);
+            min-width: 250px;
+            box-sizing: border-box;
+        }
+        .ad-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 3px;
+            margin-bottom: 10px;
+        }
+        .ad-title {
+            font-size: 1em;
+            margin-bottom: 5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis; 
+        }
+        .ad-price {
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+        .ad-time, .ad-city {
+            font-size: 0.9em;
+            color: #666;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis; 
+        }
+        .ad-time {
+            margin-bottom: 5px;
+        }
+
+        @media (max-width: 840px) {
+            .ad-item {
+                width: calc(50% - 20px);
+            }
+        }
+
+
+        @media (max-width: 768px) {
+            .ad-item {
+                width: calc(50% - 20px);
+            }
+        }
+
+        @media (max-width: 558px) {
+            .ad-item {
+                width: calc(100% - 20px);
+            }
+
+            .ad-image {
+                height: 250px;
+            }
+        }
+
+
+        @media (max-width: 480px) {
+            .ad-item {
+                width: 100%;
+            }
+            .ad-image {
+                height: 250px;
+            }
+
+            .container {
+                width: 100%;
+                max-width: 100%; /* Переопределяем max-width */
+                padding: 10px;
+            }
+        }
+        @media (max-width: 320px) {
+            .ads-container {
+                padding: 10px;
+            }
+            .ad-item {
+                min-width: auto;
+            }
+        }
+
+
+        #centeredBlock {
+          display: none;
+          width: 300px;
+          height: 400px;
+          border-radius: 5px;
+          background-color: white;
+          position: fixed;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          z-index: 10;
+        }
+
+        #overway {
+          display: none;
+          width: 100%;
+          height: 100%;
+          position: fixed;
+          bottom: 0.00001%;
+          background-color: rgba(0, 0, 0, 0.9);
+          z-index: 5;
+        }
+
+        #pay_bill {
+          width: 100%;
+          height: 12%;
+          position: relative;
+          top: 3%;
+        }
+
+        #card-element {
+          display: block;
+          margin: 10px 8px; /* Добавьте отступы по вашему усмотрению */
+          padding: 10px;
+          border: 1px solid #ccc;
+          border-radius: 5px;
+          font-size: 16px;
+          color: #555;
+          background-color: #fff;
+        }
+
+        .close_bill {
+          width: 8%;
+          height: 20px;
+          position: relative;
+/*          background-color: red;*/
+          left: 92%;
+          top: 4px;
+        }
+
+        .bill_prc {
+          width: 96%;
+          height: 10%;
+/*          background-color: yellow;*/
+          position: relative;
+          left: 2%;
+        }
+
+        .inp_price {
+          width: 96%;
+          height: 100%;
+          padding-left: 8px;
+          outline: none;
+          border-radius: 5px;
+          border: 1px solid #ccc;
+          font-size: 16px;
+          color: #555;
+        }
+
+        .submit-button {
+          width: 70%;
+          height: 10%;
+          position: relative;
+          left: 15%;
+          background-color: #32e205;
+          cursor: pointer;
+          color: white;
+          border-radius: 5px;
+          font-size: 16px;
+          border: none;
+          top: 10px;
+        }
+
+        .submit-button:hover {
+          background-color: #62e641;
+        }
+
+
+        @media screen and (max-width: 1000px) {
+            .message,
+            .profile {
+                font-size: 17px;
+                margin-right: 15px;
+            }
+
+            .create-button {
+                font-size: 15px;
+            }
+        }
+
+
+        header {
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            height: 50px;
+            background-color: #002F34;
+            color: #fff;
+        }
+
+        .exit {
+            font-size: 18px;
+        }
+
+        .menu-icon {
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .site-name {
+            font-weight: bold;
+            font-size: 24px;
+        }
+
+        .side-menu {
+            display: none;
+            position: fixed;
+            left: -50%;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            background-color: white;
+            transition: 0.3s;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.2);
+            z-index: 5;
+        }
+
+        .side-menu.open {
+            left: 0;
+        }
+
+        .menu-header {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            background-color: #f0f0f0;
+        }
+
+        .close-icon {
+            font-size: 24px;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        .menu-site-name {
+            font-weight: bold;
+        }
+
+        .side-menu ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .side-menu li {
+            padding: 10px 20px;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #e0e0e0;
+            margin: 10px 0;
+        }
+
+        .search-comp {
+            display: inline;
+            font-size: 18px;
+            color: white;
+        }
+
+        .search-icon {
+            display: none;
+        }
+
+        @media screen and (max-width: 670px) {
+            html, body {
+                overflow-x: hidden;
+                width: 100%;
+                position: relative;
+            }
+
+            header {
+                display: flex;
+            }
+
+            .side-menu {
+                display: block;
+            }
+
+            .header {
+                display: none;
+            }
+
+            .image-grid {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                padding-bottom: 20px;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: thin;
+                scrollbar-color: #888 #f1f1f1;
+            }
+
+            .image-item {
+                flex: 0 0 auto;
+                width: 120px;
+                margin-right: 20px;
+            }
+
+            .image-grid::-webkit-scrollbar {
+                height: 8px;
+            }
+
+            .image-grid::-webkit-scrollbar-track {
+                background: #f1f1f1;
+                border-radius: 10px;
+            }
+
+            .image-grid::-webkit-scrollbar-thumb {
+                background: #888;
+                border-radius: 10px;
+            }
+
+            .image-grid::-webkit-scrollbar-thumb:hover {
+                background: #555;
+            }
+
+            .search-comp {
+                display: none;
+            }
+            
+            .search-icon {
+                display: inline;
+                color: white;
+            }
+
+            #categories_in_tshop {
+                font-size: 25px;
+            }
+        }
+
+        @media screen and (max-width: 1115px) {
+            .themes_block {
+                width: 100%;
+            }
+        }
+
+    </style> 
+</head>
+<body>
+    <div class="long-page">
+        <div class="header">
+            <div class="logo">
+              <a href="{% url 'main_pg' %}" style="all: unset; cursor: pointer;">TSHOP</a>
+            </div>
+            <div class="message"><a href="{% url 'main_chat_user' %}" style="all: unset; cursor: pointer;">Сообщения</a></div>
+            <div class="profile" id="profileLink">
+                <a href="{% url 'get_post_el' %}" style="all: unset;">Ваш профиль</a>
+                <div class="hidden-content">
+                    <div class="profile-block2">
+                        <div class="header2"><a href="{% url 'get_post_el' %}" style="all: unset;">Ваш профиль</a></div>
+                        <div class="content2">
+                            <ul>
+                                <li><a href="{% url 'gener_products' %}" style="all: unset;">Объявления</a></li>
+                                <li><a href="{% url 'main_chat_user' %}" style="all: unset;">Сообщения</a></li>
+                                <li><a href="{% url 'buy_the_post2' %}" style="all: unset;">Платежи</a></li>
+                                <li><button style="all: unset;" onclick="crt_pay_block()">Пополнить баланс</button></li>
+                            </ul>
+                            <hr class="line2">
+                            <div class="balance2">Баланс: {{ request.user|return_bill_quantity }}$</div>
+                            <div class="logout2">
+                              <form method="POST" action="{% url 'log_out' %}">
+                                {% csrf_token %}
+                                <button style="all: unset;">Выход</button>
+                              </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <form method="POST" action="{% url 'cr_post' %}" style="display: inline; margin: 0;">
+                {% csrf_token %}
+                <button class="create-button">Создать объявление</button>
+            </form>
+        </div>
+    
+        <header>
+            <div class="menu-icon">&#9776;</div>
+            <div class="site-name">
+                <a href="{% url 'main_pg' %}" style="all: unset; cursor: pointer;">TSHOP</a>
+            </div>
+            <div class="exit">
+                <form method="POST" action="{% url 'log_out' %}">
+                {% csrf_token %}
+                <button style="all: unset; cursor: pointer;">Выход</button>
+                </form>
+            </div>
+        </header>
+    
+        <nav id="sideMenu" class="side-menu">
+            <div class="menu-header">
+                <span class="close-icon">&times;</span>
+                <span class="menu-site-name">
+                <a href="{% url 'main_pg' %}" style="all: unset; cursor: pointer;">TSHOP</a>
+                </span>
+            </div>
+            <ul>
+                <li><a href="{% url 'get_post_el' %}" style="all: unset;">Мой профиль</a></li>
+                <li><a href="{% url 'main_chat_user' %}" style="all: unset;">Сообщения</a></li>
+                <li><a href="{% url 'gener_products' %}" style="all: unset;">Объявления</a></li>
+                <li><a href="{% url 'buy_the_post2' %}" style="all: unset;">Платежи</a></li>
+                <li><button style="all: unset;" onclick="crt_pay_block()">Пополнить баланс</button></li>
+            </ul>
+            <hr>
+            <ul>
+                <li>Баланс: {{ request.user|return_bill_quantity }}$</li>
+                <li>
+                <form method="POST" action="{% url 'log_out' %}">
+                    {% csrf_token %}
+                    <button style="all: unset;">Выход</button>
+                </form>
+                </li>
+            </ul>
+        </nav>
+           
+        <div class="themes_block">
+            <div class="block_sch_bt">
+                <form method="POST" action="{% url 'gener_products' %}" style="all: unset;">
+                    {% csrf_token %}
+                    <input type="text" name="search_text" class="input_block_sch" placeholder="Что ищете?">
+                    <button class="button_input_bl">
+                        <span class="search-comp">Поиск</span>
+                        <i class="search-icon fas fa-search"></i>
+                    </button>
+                </form>
+            </div>
+            <div class="container">
+                <div class="main-block">
+                    <h1 style="color: #002F34; text-align: center; position: relative; font-family: Arial;" id="categories_in_tshop">Разделы на сервисе TSHOP</h1>
+                    <div class="image-grid">
+                        <div class="image-item">
+                            <img src="/static/images/babies.jpg" alt="Image 1" width="80%" height="80%">
+                            <p>Детский мир</p>
+                        </div>
+                        <div class="image-item">
+                            <img src="/static/images/cars.png" alt="Image 2" width="80%" height="80%">
+                            <p>Транспорт</p>
+                        </div>
+                        <div class="image-item">
+                            <img src="/static/images/animals.jpg" alt="Image 3" width="80%" height="80%">
+                            <p>Животные</p>
+                        </div>
+                        <div class="image-item">
+                            <img src="/static/images/mebels.jpg" alt="Image 4" width="80%" height="80%">
+                            <p>Мебель</p>
+                        </div>
+                        <div class="image-item">
+                            <img src="/static/images/electronics.jpeg" alt="Image 5" width="80%" height="80%">
+                            <p>Техника</p>
+                        </div>
+                        <div class="image-item">
+                            <img src="/static/images/clothes.jpg" alt="Image 6" width="80%" height="80%">
+                            <p>Одежды</p>
+                        </div>
+                        <div class="image-item">
+                            <img src="/static/images/sport.jpg" alt="Image 7" width="80%" height="80%">
+                            <p>Спорт</p>
+                        </div>
+                        <div class="image-item">
+                            <img src="/static/images/works.png" alt="Image 8" width="80%" height="80%">
+                            <p>Работа</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 style="text-align: center; margin-top: 80px;">Последние объявления</h2>
+
+            <div class="ads-container">
+                {% for item in products_num %}
+                    <div class="ad-item">
+                        <a href="{% url 'posts_page' page_number=product_page|return_item:item|return_item:0 %}">
+                            <img src="{{ product_img|return_item:item|return_item:0 }}" alt="Объявление 1" class="ad-image">
+                            <div class="ad-title">{{ product_name|return_item:item|return_item:0 }}</div>
+                            <div class="ad-price">{{ product_price|return_item:item|return_item:0 }}$</div>
+                            <div class="ad-time">Опубликовано: {{ product_date|return_item:item|return_item:0|differTime_calculate }}</div>
+                            <div class="ad-city">{{ product_city|return_item:item|return_item:0 }}</div>
+                        </a>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>     
+    </div>    
+
+
+    <div id="centeredBlock">
+      <div class="close_bill">
+          <button id="close_bt" onclick="close_bill()" style="background-color: inherit; outline: none; border: none; cursor: pointer;">
+            <img src="/static/images/ctg_cls.jpg" width="100%">
+          </button>
+      </div>
+
+      <div id="pay_bill">
+        <h2 style="text-align: center;"><font face="Arial">Пополнение баланса</font></h2>
+      </div>
+
+      <form id="payment-form" method="POST" action="{% url 'create_checkout' %}" style="display: inline; margin: 0;">
+        {% csrf_token %}
+        <p style="margin-left: 8px;">Введите цену</p>
+        <div class="bill_prc">
+          <!-- <p>Введите цену</p> -->
+          <input id="inp_price" class="inp_price" name="inp_price" placeholder="Введите цену $" style="text-indent: 0;">
+        </div>
+        <p style="margin-left: 8px; color: red;" id="errorText"></p>
+
+        <div class="form-group">
+          <label for="card-element">
+            <p style="margin-left: 8px;">Введите данные вашей карты:</p>
+          </label>
+          <div id="card-element">
+            <!-- Вставь сюда элемент для ввода данных карты -->
+          </div>
+          <div id="card-errors" role="alert" style="margin-left: 8px; color: red;"></div>
+        </div>
+
+        <button id="submit-button" class="submit-button">Оплатить</button>
+     </form>
+    </div>
+  </div>  
+
+  <div id="overway"></div>
+  
+<script src="https://js.stripe.com/v3/"></script>
+<script src="{% static 'js/pay_anim.js' %}"></script>
+<script>
+  document.getElementById("submit-button").addEventListener("click", function(event) {
+    var input = document.getElementById("inp_price").value;
+    var errorText = document.getElementById("errorText");
+
+    // Проверяем, было ли что-то введено
+    if (input.trim() === "") {
+        errorText.innerText = "Вы не ввели цену для пополнения!";
+        event.preventDefault(); // Останавливаем отправку формы
+        return;
+    }
+
+    // Проверяем, является ли введенное значение числом
+    if (isNaN(input)) {
+        errorText.innerText = "Пожалуйста, введитие корректную цену!";
+        event.preventDefault(); // Останавливаем отправку формы
+        return;
+    }
+
+    if (!Number.isInteger(Number(input)) || Number(input) <= 0) {
+        errorText.innerText = "Ошибка: Введенное значение должно быть целым положительным числом.";
+        event.preventDefault(); // Останавливаем отправку формы
+        return;
+    }
+
+    if (/^\+|\-/.test(input)) {
+      errorText.innerText = "Пожалуйста, введитие корректную цену!";
+      event.preventDefault(); // Останавливаем отправку формы
+      return;
+    }
+
+    // Если ввод корректен, форма будет отправлена
+  });
+</script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const container = document.getElementById('profileLink');
+        const hiddenContent = document.querySelector('.hidden-content');
+
+        container.addEventListener('mouseover', function() {
+            // hiddenContent.style.display = 'block'; // Показываем блок
+            const height = hiddenContent.scrollHeight + 'px'; // Вычисляем высоту блока
+            hiddenContent.style.maxHeight = height; // Устанавливаем максимальную высоту для плавного раскрытия
+        });
+
+        container.addEventListener('mouseleave', function() {
+            hiddenContent.style.maxHeight = '0'; // Сразу скрываем блок
+        });
+    });
+</script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const menuIcon = document.querySelector('.menu-icon');
+        const closeIcon = document.querySelector('.close-icon');
+        const sideMenu = document.getElementById('sideMenu');
+
+        menuIcon.addEventListener('click', function() {
+            sideMenu.classList.add('open');
+        });
+
+        closeIcon.addEventListener('click', function() {
+            sideMenu.classList.remove('open');
+        });
+
+        document.addEventListener('click', function(event) {
+        // Проверяем, был ли клик вне меню и не по иконке меню
+            if (!sideMenu.contains(event.target) && !menuIcon.contains(event.target)) {
+                sideMenu.classList.remove('open');
+            }
+        });
+    });
+</script>
+</body>
+</html>

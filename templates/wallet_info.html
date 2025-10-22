@@ -1,0 +1,1170 @@
+{% load static %}
+{% load poll_extras %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %} Онлайн магазин {% endblock title %}</title>
+    <style>
+      body {
+            background-color: aqua;
+            overflow-x: hidden;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .name_block {
+            height: 80px;
+            width: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            background-color: #002F34;
+        }
+
+
+        .site_name {
+            margin-left: 15%;
+            line-height: 55px;
+            color: rgba(14, 237, 245, 0.952);
+            position: absolute;
+            left: 0;    
+            top: 0;
+        }
+
+        .mess_block {
+            margin-left: 50%;
+            text-decoration: none;
+            color: white;
+            margin-top: 30px;
+            position: absolute;
+            left: 0;
+            top: 0;
+
+        }   
+
+        .mess_block img {
+            width: auto;
+            height: 100%;
+            max-height: 30px;
+            vertical-align: middle;
+        }
+
+        .prof_block {
+            margin-left: 65%;
+            text-decoration: none;
+            color: white;
+            margin-top: 30px;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .prof_block img {
+            width: auto;
+            height: 100%;
+            max-height: 30px;
+            vertical-align: middle;
+        }
+
+        .rectangle-button {
+            background-color: white; /* Цвет фона кнопки */
+            color: #002F34; /* Цвет текста кнопки */
+            padding: 15px 20px; /* Внутренние отступы кнопки */
+            border: none; /* Убираем границу кнопки */
+            border-radius: 5px; /* Скругление углов */
+            font-size: 16px; /* Размер текста кнопки */
+            cursor: pointer; /* Изменяем вид курсора при наведении на кнопку */
+            position: absolute;
+            margin-top: 18px;
+            margin-left: 80%;
+            top: 0;
+            left: 0;
+        }
+
+        .balanc_block {
+          background-color: white;
+          width: 100%;
+          height: 200px;
+          margin-top: 150px;
+        }
+
+        .balanc_adt {
+/*          background-color: yellow;*/
+          width: 80%;
+          height: 90%;
+          margin: 0 auto;
+          position: relative;
+          top: 10%;
+        }
+
+        .balanc_adt_button {
+          width: 25%;
+          height: 20%;
+/*          background-color: green;*/
+          position: relative;
+          left: 75%;
+        }
+
+        .get_m_button {
+          height: 100%;
+          width: 70%;
+          cursor: pointer;
+          border-radius: 3px;
+          background-color: white;
+          border: 1px solid #002F34;
+          color: #002F34;
+          position: relative;
+          left: 30%;
+        }
+
+        .get_m_button:hover {
+          border: 3px solid #002F34;
+        }
+
+        .block_adt_links {
+          position: absolute;
+          width: 35%;
+          height: 20%;
+          top: 80%;
+/*          background-color: red;*/
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+        }
+
+        .block_adt_params {
+          position: relative;
+          bottom: 25%;
+        }
+
+
+        .search_adt_block {
+          width: 80%;
+          height: 50px;
+          margin: 0 auto;
+          margin-top: 50px;
+/*          background-color: red;*/
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          grid-column-gap: 15px;
+        }
+
+        .search_adt_butt {
+          border: none;
+          border-radius: 5px;
+          background-color: white;
+          font-size: 16px;
+          text-align: left;
+        }
+
+        .input_in_searchadt {
+          width: 100%;
+          height: 100%;
+          outline: none;
+          border: none;
+          border-radius: 5px;
+          background-color: white;
+          text-align: center;
+          font-size: 16px;
+        }
+
+        .block_where_img-adt {
+/*          background-color: yellow;*/
+          width: 15%;
+          height: 100%;
+          position: relative;
+          left: 85%;
+          bottom: 50px;
+        }
+
+        .line_adt_pg {
+          width: 100%;
+          height: 1px;
+          margin-top: 50px;
+          background-color: #938C8A;
+        }
+
+        :root {
+          --product_block_len: {{ product_block_len  }};
+          --product_block_rows: {{ product_block_rows }};
+        }
+
+        .block_with_user_products {
+          width: 80%;
+          height: var(--product_block_len);
+/*          background-color: red;*/
+          position: relative;
+          left: 10%;
+          top: 50px;
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          grid-template-rows: repeat(var(--product_block_rows), 1fr);
+          gap: 10px;
+        }
+
+        .products_cut_block {
+          background-color: white;
+          border-radius: 4px;
+        }
+
+        .product_cut_des {
+/*          background-color: yellow;*/
+          position: relative;
+          width: 92%;
+          height: 100px;
+          left: 3%;
+        }
+
+        .product_cut_inf {
+          margin-top: 60px;
+          position: absolute;
+          top: 0; 
+          width: 100%;
+          height: 40px;
+          display: flex;
+          align-items: center;
+        }
+
+        #centeredBlock {
+          display: none;
+          width: 300px;
+          height: 400px;
+          border-radius: 5px;
+          background-color: white;
+          position: fixed;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          z-index: 12;
+        }
+
+        #overway {
+          display: none;
+          width: 100%;
+          height: 100%;
+          position: fixed;
+          bottom: 0.00001%;
+          background-color: rgba(0, 0, 0, 0.9);
+          z-index: 10;
+        }
+
+        #pay_bill {
+          width: 100%;
+          height: 12%;
+          position: relative;
+          top: 3%;
+        }
+
+        #card-element {
+          display: block;
+          margin: 10px 8px; /* Добавьте отступы по вашему усмотрению */
+          padding: 10px;
+          border: 1px solid #ccc;
+          border-radius: 5px;
+          font-size: 16px;
+          color: #555;
+          background-color: #fff;
+        }
+
+        .close_bill {
+          width: 8%;
+          height: 20px;
+          position: relative;
+/*          background-color: red;*/
+          left: 92%;
+          top: 4px;
+        }
+
+        .bill_prc {
+          width: 96%;
+          height: 10%;
+/*          background-color: yellow;*/
+          position: relative;
+          left: 2%;
+        }
+
+        .inp_price {
+          width: 96%;
+          height: 100%;
+          padding-left: 8px;
+          outline: none;
+          border-radius: 5px;
+          border: 1px solid #ccc;
+          font-size: 16px;
+          color: #555;
+        }
+
+        .submit-button {
+          width: 70%;
+          height: 10%;
+          position: relative;
+          left: 15%;
+          background-color: #32e205;
+          cursor: pointer;
+          color: white;
+          border-radius: 5px;
+          font-size: 16px;
+          border: none;
+          top: 10px;
+        }
+
+        .submit-button:hover {
+          background-color: #62e641;
+        }
+
+        .info_blocks {
+          width: 80%;
+          height: 500px;
+          position: relative;
+          top: 30px;
+          left: 10%;
+          background-color: white;
+          margin: 0;
+          overflow-x: hidden;
+        }
+
+        .info_cat {
+          width: 99.8%;
+          height: 50px;
+          border: 1px solid gray;
+          display: flex;
+          flex-direction: row;
+        }
+
+        .part {
+          flex: 1;
+          box-sizing: border-box;
+          padding: 18px;
+        }
+
+        .date_info, .description_info, .amount_info, .status_info {
+          height: 20%;
+        }
+
+        .description_info {
+          flex: 2;
+          height: 40%;
+        }
+
+
+        .all_purchases {
+          width: 100%;
+          height: 450px;
+        }
+
+        .purchase_info {
+          width: 99.8%;
+          height: auto;
+          border: 1px solid gray;
+          border-top-style: none;
+          border-left-style: none;
+          border-right-style: none;
+          display: flex;
+          flex-direction: row;            
+        }
+
+        .choose_purch {
+          width: 100%;
+          height: 100%;
+          display: none;
+        }
+
+        #errBlock2 {
+          display: none;
+          width: 500px;
+          height: auto;
+          min-height: 200px;
+          border-radius: 8px;
+          background-color: #f8d7da;
+          border: 1px solid #f5c6cb;
+          position: fixed;
+          top: 20px;
+          left: 50%;
+          transform: translateX(-50%);
+          z-index: 15;
+          padding: 30px 20px;
+          box-sizing: border-box;
+        }
+
+        .close_errBlock {
+          position: absolute;
+          right: 10px;
+          top: 10px;
+        }
+
+        .close_errButton {
+          width: 20px;
+          height: 20px;
+          background: none;
+          border: none;
+          cursor: pointer;
+          padding: 0;
+          position: relative;
+        }
+
+        .close_errButton::before,
+        .close_errButton::after {
+          content: '';
+          position: absolute;
+          width: 100%;
+          height: 2px;
+          background-color: #721c24;
+          top: 50%;
+          left: 0;
+        }
+
+        .close_errButton::before {
+          transform: rotate(45deg);
+        }
+
+        .close_errButton::after {
+          transform: rotate(-45deg);
+        }
+
+        #errBlock2 h3 {
+          text-align: center;
+          margin: 0 0 20px;
+          color: #721c24;
+        }
+
+        .prod_accept,
+        .prod_cancel {
+          position: absolute;
+          bottom: 10px;
+          width: 80px;
+          height: 35px;
+          border: none;
+          border-radius: 4px;
+          cursor: pointer;
+          display: none;
+          font-size: 14px;
+          color: white;
+        }
+
+        .prod_accept {
+          right: 10px;
+          background-color: green;
+        }
+
+        .prod_cancel {
+          right: 10px;
+          background-color: violet;
+        }
+
+        #prod2,
+        #prod4 {
+          right: 10px;
+        }
+
+        #prod1,
+        #prod3 {
+          right: 100px;
+        }
+
+        @media screen and (max-width: 600px) {
+          #errBlock2 {
+            width: 90%;
+            min-height: 180px;
+          }
+          
+          .prod_accept,
+          .prod_cancel {
+            width: 70px;
+            font-size: 12px;
+          }
+          
+          #prod1,
+          #prod3 {
+            right: 90px;
+          }
+        }
+
+
+        .header {
+            background-color: #002F34;
+            color: #fff;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            height: 50px;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            margin-right: auto;
+            position: relative;
+            left: 25px; /* чтобы левая часть была выровнена влево */
+        }
+        .message,
+        .profile {
+            margin-right: 50px;
+            font-size: 18px;
+        }
+
+        .profile {
+            cursor: pointer;
+            position: relative;
+        }
+
+        .hidden-content {
+            position: absolute;
+            width: 220px;
+            margin-top: 20px;
+            background-color: white;
+            color: black;
+            border-radius: 5px;
+            transition: max-height 0.3s ease-out; /* Плавная анимация для максимальной высоты */
+            max-height: 0;
+            z-index: 10;
+            overflow: hidden;
+        }
+
+        .create-button {
+            background-color: white;
+            color: #002F34;;
+            border: 4px solid transparent;
+            padding: 10px 20px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            margin-right: 20px;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+
+        .create-button:hover {
+            border-color: white;
+            background-color: #002F34;
+            color: white;
+        }
+
+
+        .container {
+            max-width: 1200px; /* Максимальная ширина контейнера */
+            margin: 0 auto; /* Центрирование контейнера по горизонтали */
+            padding: 20px;
+            box-sizing: border-box; /* Учитываем padding в общей ширине */
+        }
+
+        .main-block {
+            width: 100%; /* Ширина основного блока */
+            margin-top: 100px; /* Центрирование основного блока */
+            background-color: #f0f0f0;
+            padding: 20px;
+            box-sizing: border-box; /* Учитываем padding в общей ширине */
+        }
+
+        .image-grid {
+            display: flex;
+            flex-wrap: wrap; /* Разрешаем перенос элементов на новую строку */
+            gap: 20px; /* Пространство между картинками */
+        }
+
+        .image-item {
+            flex: 0 0 calc(25% - 20px); /* Ширина каждого элемента - 25% с учетом промежутков */
+            text-align: center; /* Выравнивание текста по центру */
+            margin-bottom: 20px; /* Отступ снизу между элементами */
+            box-sizing: border-box; /* Учитываем padding в общей ширине */
+        }
+
+        .image-item img {
+            border-radius: 40%; /* Делаем изображение круглым */
+        }
+
+        .image-item p {
+            margin: 10px 0 0; /* Отступ сверху для текста */
+        }
+
+        .profile-block2 {
+            width: 220px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            font-family: Arial, sans-serif;
+        }
+
+        .header2 {
+            font-size: 18px;
+            font-weight: bold;
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        .content2 {
+            font-size: 16px;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        ul li {
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+
+        .line2 {
+            border: none;
+            border-top: 1px solid #ccc;
+            margin: 10px 0;
+        }
+
+        .balance2 {
+            margin-top: 10px;
+            color: #555;
+        }
+
+        .logout2 {
+            margin-top: 5px;
+            color: #555;
+            cursor: pointer;
+        }
+
+        .logout:hover,
+        ul li:hover {
+            background-color: #e0f7d4; /* светло-зеленый цвет */
+        }
+
+        header {
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            height: 50px;
+            background-color: #002F34;
+            color: #fff;
+        }
+
+        .exit {
+            font-size: 18px;
+        }
+
+        .menu-icon {
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .site-name {
+            font-weight: bold;
+            font-size: 24px;
+        }
+
+        .side-menu {
+            display: none;
+            position: fixed;
+            left: -50%;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            background-color: white;
+            transition: 0.3s;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.2);
+            z-index: 5;
+        }
+
+        .side-menu.open {
+            left: 0;
+        }
+
+        .menu-header {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            background-color: #f0f0f0;
+        }
+
+        .close-icon {
+            font-size: 24px;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        .menu-site-name {
+            font-weight: bold;
+        }
+
+        .side-menu ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .side-menu li {
+            padding: 10px 20px;
+        }
+
+        @media screen and (max-width: 1000px) {
+            .message,
+            .profile {
+                font-size: 17px;
+                margin-right: 15px;
+            }
+
+            .create-button {
+                font-size: 15px;
+            }
+        }
+
+        @media screen and (max-width: 670px) {
+            html, body {
+                width: 100%;
+                position: relative;
+            }
+
+            header {
+                display: flex;
+            }
+
+            .side-menu {
+                display: block;
+            }
+
+            .header {
+                display: none;
+            }
+        }
+
+        @media screen and (max-width: 900px) {
+            .info_blocks {
+              width: 95%;
+              left: 2.5%;
+            }
+
+            #errBlock2 {
+              width: 95%;
+            }
+
+            .close_errBlock {
+              width: 20px;
+            }
+        }
+
+        @media screen and (max-width: 600px) {
+          .info_blocks {
+            overflow-x: auto;
+          }
+
+          .info_cat, .purchase_info {
+            min-width: 600px;
+          }
+        }
+
+    </style>
+</head>
+<body>
+  <div>
+    <div class="header">
+      <div class="logo">
+        <a href="{% url 'main_pg' %}" style="all: unset; cursor: pointer;">TSHOP</a>
+      </div>
+      <div class="message"><a href="{% url 'main_chat_user' %}" style="all: unset; cursor: pointer;">Сообщения</a></div>
+      <div class="profile" id="profileLink">
+          <a href="{% url 'get_post_el' %}" style="all: unset;">Ваш профиль</a>
+          <div class="hidden-content">
+              <div class="profile-block2">
+                  <div class="header2"><a href="{% url 'get_post_el' %}" style="all: unset;">Ваш профиль</a></div>
+                  <div class="content2">
+                      <ul>
+                          <li><a href="{% url 'gener_products' %}" style="all: unset;">Объявления</a></li>
+                          <li><a href="{% url 'main_chat_user' %}" style="all: unset;">Сообщения</a></li>
+                          <li><a href="{% url 'buy_the_post2' %}" style="all: unset;">Платежи</a></li>
+                          <li><button style="all: unset;" onclick="crt_pay_block()">Пополнить баланс</button></li>
+                      </ul>
+                      <hr class="line2">
+                      <div class="balance2">Баланс: {{ request.user|return_bill_quantity }}$</div>
+                      <div class="logout2">
+                        <form method="POST" action="{% url 'log_out' %}">
+                          {% csrf_token %}
+                          <button style="all: unset;">Выход</button>
+                        </form>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+      <form method="POST" action="{% url 'cr_post' %}" style="display: inline; margin: 0;">
+          {% csrf_token %}
+          <button class="create-button">Создать объявление</button>
+      </form>
+    </div>
+
+    <header>
+      <div class="menu-icon">&#9776;</div>
+      <div class="site-name">
+        <a href="{% url 'main_pg' %}" style="all: unset; cursor: pointer;">TSHOP</a>
+      </div>
+      <div class="exit">
+        <form method="POST" action="{% url 'log_out' %}">
+          {% csrf_token %}
+          <button style="all: unset; cursor: pointer;">Выход</button>
+        </form>
+      </div>
+    </header>
+
+    <nav id="sideMenu" class="side-menu">
+      <div class="menu-header">
+          <span class="close-icon">&times;</span>
+          <span class="menu-site-name">
+            <a href="{% url 'main_pg' %}" style="all: unset; cursor: pointer;">TSHOP</a>
+          </span>
+      </div>
+      <ul>
+          <li><a href="{% url 'get_post_el' %}" style="all: unset;">Мой профиль</a></li>
+          <li><a href="{% url 'main_chat_user' %}" style="all: unset;">Сообщения</a></li>
+          <li><a href="{% url 'gener_products' %}" style="all: unset;">Объявления</a></li>
+          <li><a href="{% url 'buy_the_post2' %}" style="all: unset;">Платежи</a></li>
+          <li><button style="all: unset;" onclick="crt_pay_block()">Пополнить баланс</button></li>
+      </ul>
+      <hr>
+      <ul>
+          <li>Баланс: {{ request.user|return_bill_quantity }}$</li>
+          <li>
+            <form method="POST" action="{% url 'log_out' %}">
+              {% csrf_token %}
+              <button style="all: unset;">Выход</button>
+            </form>
+          </li>
+      </ul>
+    </nav>
+
+    <div class="line_adt_pg"></div>
+
+    <h2 style="text-align: center;">Ваши платежи</h2>
+    <div class="info_blocks">
+      <div class="info_cat">
+        <div class="part date_info" style="color: gray;">Дата</div>
+        <div class="part description_info" style="color: gray;">Описание</div>
+        <div class="part amount_info" style="color: gray;">Сумма</div>
+        <div class="part status_info" style="color: gray;">Статус</div>
+      </div>
+
+      <div class="all_purchases">
+        {% for item in bills_quantity %}
+          <div class="purchase_info">
+            <div class="part date_info">
+              <p style="margin: 0;">{{ bill_date|return_item:item|return_item:0 }}</p>
+            </div>
+            <div class="part description_info">
+              {% if method_bill|return_item:item|return_item:0|bill_method %}
+                <p style="margin: 0;">Пополнение счета</p>
+              {% else %}
+                  {% if rec_user|return_item:item|return_item:0|return_compare:request.user %}
+                    <a href="{% url 'posts_page' page_number=page|return_item:item|return_item:0 %}" style="text-decoration: none; color: inherit;"><p style="margin: 0;" id="met_{{ item }}">Продажа</p></a>
+                  {% else %}
+                    <a href="{% url 'posts_page' page_number=page|return_item:item|return_item:0 %}" style="text-decoration: none; color: inherit;"><p style="margin: 0;" id="met_{{ item }}">Покупка</p></a>
+                  {% endif %}
+              {% endif %}
+            </div>
+            <div class="part amount_info">
+              <p style="margin: 0;">{{ money_quant|return_item:item|return_item:0 }}$</p>
+            </div>
+            <div class="part status_info">
+              <input style="display: none;" value="{{ bill_code|return_item:item|return_item:0 }}" id="bill_code_{{ item }}">
+              <button style="width: 100%; height: 100%; border: none; cursor: pointer; background-color: inherit; text-align: left;" onclick="change_purchaseStatus('{{ item }}')">
+                {% if bill_ststus|return_item:item|return_item:0|check_status %}
+                  <p style="margin: 0;" id="pur_{{ item }}">выполнено</p>
+                {% else %}
+                  {% if bill_ststus|return_item:item|return_item:0|chech_request %}
+                    <p style="margin: 0;" id="pur_{{ item }}">Запрос на покупку</p>
+                  {% else %}
+                    {% if bill_ststus|return_item:item|return_item:0|check_sent %}
+                      <p style="margin: 0;" id="pur_{{ item }}">Покупка отправлена</p>
+                    {% else %}
+                      <p style="margin: 0;" id="pur_{{ item }}">Покупка отменена</p>
+                    {% endif %}
+                  {% endif %}
+                {% endif %}
+              </button>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>  
+
+  <div id="errBlock2">
+    <div class="close_errBlock">
+      <button class="close_errButton" id="close_errButton" onclick="close_errButton()"></button>
+    </div>
+    
+    <div id="requst_purchase_buyer" style="display: none;">
+      <h3>Вы уверены что вы хотите отменить заказ?</h3>
+    </div>
+    
+    <div id="sent_purchase_buyer" style="display: none;">
+      <h3>Вы получили свой заказ?</h3>
+    </div>
+    
+    <div id="requst_purchase_seller" style="display: none;">
+      <h3>Вы отправили продукт или хотите отменить?</h3>
+    </div>
+    
+    <div id="sent_purchase_seller" style="display: none;">
+      <h3>Вы уверены что вы хотите отменить заказ?</h3>
+    </div>
+    
+    <form action="{% url 'new_status' %}" method="POST">
+      {% csrf_token %}
+      <input id="bill_code" name="bill_code" style="display: none;">
+      <div class="button-container">
+        <button class="prod_accept" id="prod1">Получил</button>
+        <button class="prod_cancel" id="prod2">Отмена</button>
+        <button class="prod_accept" id="prod3">Отправил</button>
+        <button class="prod_cancel" id="prod4">Не получил</button>
+      </div>
+    </form>
+  </div>
+
+
+  <div id="centeredBlock">
+      <div class="close_bill">
+          <button id="close_bt" onclick="close_bill()" style="background-color: inherit; outline: none; border: none; cursor: pointer;">
+            <img src="/static/images/ctg_cls.jpg" width="100%">
+          </button>
+      </div>
+
+      <div id="pay_bill">
+        <h2 style="text-align: center;"><font face="Arial">Пополнение баланса</font></h2>
+      </div>
+
+      <form id="payment-form" method="POST" action="{% url 'create_checkout' %}" style="display: inline; margin: 0;">
+        {% csrf_token %}
+        <p style="margin-left: 8px;">Введите цену</p>
+        <div class="bill_prc">
+          <!-- <p>Введите цену</p> -->
+          <input id="inp_price" class="inp_price" name="inp_price" placeholder="Введите цену $" style="text-indent: 0;">
+        </div>
+        <p style="margin-left: 8px; color: red;" id="errorText"></p>
+
+        <div class="form-group">
+          <label for="card-element">
+            <p style="margin-left: 8px;">Введите данные вашей карты:</p>
+          </label>
+          <div id="card-element">
+            <!-- Вставь сюда элемент для ввода данных карты -->
+          </div>
+          <div id="card-errors" role="alert" style="margin-left: 8px; color: red;"></div>
+        </div>
+
+        <button id="submit-button" class="submit-button">Оплатить</button>
+     </form>
+    </div>
+  </div>  
+  <div id="overway"></div>
+
+<script src="https://js.stripe.com/v3/"></script>
+<script src="{% static 'js/pay_anim.js' %}"></script>
+<script>
+  document.getElementById("submit-button").addEventListener("click", function(event) {
+    var input = document.getElementById("inp_price").value;
+    var errorText = document.getElementById("errorText");
+
+    // Проверяем, было ли что-то введено
+    if (input.trim() === "") {
+        errorText.innerText = "Вы не ввели цену для пополнения!";
+        event.preventDefault(); // Останавливаем отправку формы
+        return;
+    }
+
+    // Проверяем, является ли введенное значение числом
+    if (isNaN(input)) {
+        errorText.innerText = "Пожалуйста, введитие корректную цену!";
+        event.preventDefault(); // Останавливаем отправку формы
+        return;
+    }
+
+    if (!Number.isInteger(Number(input)) || Number(input) <= 0) {
+        errorText.innerText = "Ошибка: Введенное значение должно быть целым положительным числом.";
+        event.preventDefault(); // Останавливаем отправку формы
+        return;
+    }
+
+    if (/^\+|\-/.test(input)) {
+      errorText.innerText = "Пожалуйста, введитие корректную цену!";
+      event.preventDefault(); // Останавливаем отправку формы
+      return;
+    }
+
+    // Если ввод корректен, форма будет отправлена
+  });
+</script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const container = document.getElementById('profileLink');
+        const hiddenContent = document.querySelector('.hidden-content');
+
+        container.addEventListener('mouseover', function() {
+            // hiddenContent.style.display = 'block'; // Показываем блок
+            const height = hiddenContent.scrollHeight + 'px'; // Вычисляем высоту блока
+            hiddenContent.style.maxHeight = height; // Устанавливаем максимальную высоту для плавного раскрытия
+        });
+
+        container.addEventListener('mouseleave', function() {
+            hiddenContent.style.maxHeight = '0'; // Сразу скрываем блок
+        });
+    });
+</script>
+<script> 
+  function change_purchaseStatus(index) {
+    const status = document.querySelectorAll('[id^="pur_"]');
+    const method = document.querySelectorAll('[id^="met_"]');
+    const num_code = document.querySelectorAll('[id^="bill_code_"]');
+
+    const overway = document.getElementById('overway');
+    const errBlock2 = document.getElementById('errBlock2');
+
+    const requst_purchase_buyer = document.getElementById('requst_purchase_buyer');
+    const sent_purchase_buyer = document.getElementById('sent_purchase_buyer');
+    const requst_purchase_seller = document.getElementById('requst_purchase_seller');
+    const sent_purchase_seller = document.getElementById('sent_purchase_seller');
+
+    const prod1 = document.getElementById('prod1');
+    const prod2 = document.getElementById('prod2');
+    const prod3 = document.getElementById('prod3');
+    const prod4 = document.getElementById('prod4');
+
+    console.log(num_code[index].value)
+    console.log(method[index].textContent)
+    console.log(status[index].textContent)
+    if (method[index].textContent == "Продажа") {
+      if (status[index].textContent == "Запрос на покупку") {
+        errBlock2.style.display = 'block';
+        document.body.style.overflowY = 'hidden';
+        overway.style.display = 'block';
+        requst_purchase_seller.style.display = 'block';
+        prod2.style.display = 'block';
+        prod3.style.display = 'block';
+        document.getElementById('bill_code').value = num_code[index].value;
+
+      } else {
+        if (status[index].textContent == "Покупка отправлена") {
+          errBlock2.style.display = 'block';
+          document.body.style.overflowY = 'hidden';
+          overway.style.display = 'block';
+          sent_purchase_seller.style.display = 'block';
+          prod2.style.display = 'block';
+          document.getElementById('bill_code').value = num_code[index].value;
+        }
+      }
+    } else {
+      if (method[index].textContent == "Покупка") {
+        if (status[index].textContent == "Запрос на покупку") {
+          errBlock2.style.display = 'block';
+          document.body.style.overflowY = 'hidden';
+          overway.style.display = 'block';
+          requst_purchase_buyer.style.display = 'block';
+          prod2.style.display = 'block';
+          document.getElementById('bill_code').value = num_code[index].value;
+
+        } else {
+          if (status[index].textContent == "Покупка отправлена") {
+            errBlock2.style.display = 'block';
+            document.body.style.overflowY = 'hidden';
+            overway.style.display = 'block';
+            sent_purchase_buyer.style.display = 'block';
+            prod1.style.display = 'block';
+            prod4.style.display = 'block';
+            document.getElementById('bill_code').value = num_code[index].value;
+          }
+        }
+      }
+    }
+      
+  }
+
+  function close_errButton() {
+    const overway = document.getElementById('overway');
+    const errBlock2 = document.getElementById('errBlock2');
+
+    const requst_purchase_buyer = document.getElementById('requst_purchase_buyer');
+    const sent_purchase_buyer = document.getElementById('sent_purchase_buyer');
+    const requst_purchase_seller = document.getElementById('requst_purchase_seller');
+    const sent_purchase_seller = document.getElementById('sent_purchase_seller');
+
+    const prod1 = document.getElementById('prod1');
+    const prod2 = document.getElementById('prod2');
+    const prod3 = document.getElementById('prod3');
+    const prod4 = document.getElementById('prod4');
+
+    overway.style.display = 'none';
+    document.body.style.overflowY = 'auto';
+    errBlock2.style.display = 'none';
+    requst_purchase_buyer.style.display = 'none';
+    requst_purchase_seller.style.display = 'none';
+    sent_purchase_buyer.style.display = 'none';
+    sent_purchase_seller.style.display = 'none';
+    prod1.style.display = 'none';
+    prod2.style.display = 'none';
+    prod3.style.display = 'none';
+    prod4.style.display = 'none';
+  }
+
+
+  document.getElementById('prod1').addEventListener('click', function(event) {
+    // Изменяем значение input
+    var currentValue = document.getElementById('bill_code').value;
+    var newText = currentValue + ' succes';
+
+    document.getElementById('bill_code').value = newText;
+  });
+
+  document.getElementById('prod2').addEventListener('click', function(event) {
+    // Изменяем значение input
+    var currentValue = document.getElementById('bill_code').value;
+    var newText = currentValue + ' cancel';
+
+    document.getElementById('bill_code').value = newText;
+  });
+
+
+  document.getElementById('prod3').addEventListener('click', function(event) {
+    // Изменяем значение input
+    var currentValue = document.getElementById('bill_code').value;
+    var newText = currentValue + ' sent';
+
+    document.getElementById('bill_code').value = newText;
+  });
+
+
+  document.getElementById('prod4').addEventListener('click', function(event) {
+    // Изменяем значение input
+    var currentValue = document.getElementById('bill_code').value;
+    var newText = currentValue + ' cancel';
+
+    document.getElementById('bill_code').value = newText;
+  });
+
+
+</script>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+      const menuIcon = document.querySelector('.menu-icon');
+      const closeIcon = document.querySelector('.close-icon');
+      const sideMenu = document.getElementById('sideMenu');
+
+      menuIcon.addEventListener('click', function() {
+          sideMenu.classList.add('open');
+      });
+
+      closeIcon.addEventListener('click', function() {
+          sideMenu.classList.remove('open');
+      });
+
+      document.addEventListener('click', function(event) {
+      // Проверяем, был ли клик вне меню и не по иконке меню
+          if (!sideMenu.contains(event.target) && !menuIcon.contains(event.target)) {
+              sideMenu.classList.remove('open');
+          }
+      });
+  });
+</script>
+<script src="{% static 'js/pay_anim.js' %}"></script>
+</body>
+</html>

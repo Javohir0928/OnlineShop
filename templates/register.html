@@ -1,0 +1,214 @@
+{% load static %}
+{% load poll_extras %}
+{% load socialaccount %}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Страница входа</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <meta name="google-signin-client_id" content="989419711640-nr0p9a6b09use2mci5ckv9adhfuqovnu.apps.googleusercontent.com">
+    <script src="https://apis.google.com/js/platform.js" async defer></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #87CEEB;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            width: 350px;
+            height: auto;
+            display: flex;
+            flex-direction: column;
+        }
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-facebook {
+            background-color: #3b5998;
+            color: white;
+        }
+        .btn-google {
+            background-color: #db4a39;
+            color: white;
+        }
+        .btn-facebook:hover, .btn-google:hover {
+            opacity: 0.8;
+        }
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 25px 0;
+        }
+        .divider::before, .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #ccc;
+        }
+        .divider span {
+            padding: 0 10px;
+        }
+        .login-options {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            position: relative;
+        }
+        .login-options::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(to right, #888 50%, #000 50%);
+        }
+        .login-options a {
+            text-decoration: none;
+            padding-bottom: 5px;
+            width: 50%;
+            text-align: center;
+        }
+        .login-options a:first-child {
+            color: #888;
+        }
+        .login-options a:last-child {
+            color: #000;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #002F34;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: none;
+            outline: none;
+            background-color: #f0f0f0;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        input:focus {
+            border-bottom: 2px solid #000;
+        }
+        .btn-login {
+            background-color: #002F34;
+            color: white;
+            border: 1px solid #002F34;
+            margin-top: 20px;
+        }
+        .btn-login:hover {
+            background-color: white;
+            color: #002F34;
+        }
+        .error-message {
+            color: red;
+            font-size: 12px;
+            margin-top: -10px;
+            margin-bottom: 10px;
+        }
+        form {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <button class="btn btn-facebook">
+            <a href="{% url 'reg_in' %}" style="all: unset;"><i class="fas fa-envelope"></i> Продолжить через Gmail</a>
+        </button>
+        <button class="btn btn-google" id="googleSignInButton">
+            <a href="{% provider_login_url 'google' %}" style="all: unset;"><i class="fab fa-google"></i> Продолжить через Google</a>
+        </button>
+        <div class="divider"><span>или</span></div>
+        <div class="login-options">
+            <a href="{% url 'log_pg' %}">Войти</a>
+            <a href="{% url 'reg_in' %}">Зарегистрироваться</a>
+        </div>
+        <form id="loginForm" method="POST" action="{% url 'reg_pg' %}">
+            {% csrf_token %}
+            <label for="email">Электронная почта</label>
+            <input type="email" name="username" id="username-txt" required>
+            <div id="emailError" class="error-message"></div>
+            <label for="password">Пароль</label>
+            <input type="password" id="password" name="password" required>
+            <div id="passwordError" class="error-message"></div>
+            <button type="submit" class="btn btn-login" onclick="checkInput(event)">Зарегистрироваться</button>
+        </form>
+    </div>
+
+<script>
+    const emailInput = document.getElementById('username-txt');
+    const passwordInput = document.getElementById('password');
+    const emailError = document.getElementById('emailError');
+    const passwordError = document.getElementById('passwordError');
+    const usersList = JSON.parse('{{ users_list|escapejs }}');
+
+    function isValidEmail(email) {
+        const re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Zа-яА-Я0-9\-]+\.)+[a-zA-Zа-яА-Я]{2,}))$/;
+        return re.test(String(email).toLowerCase());
+    }
+
+    function checkInput(event) {
+        for (let i = 0; i < usersList.length; i++) {
+            const input = emailInput.value.trim();
+
+            if (input === usersList[i]) {
+                emailError.textContent = 'Такая электронная почта уже зарегистрирована в сайте.';
+                event.preventDefault()
+                break
+            }
+        }
+
+    }
+
+    emailInput.addEventListener('input', function() {
+        if (this.value.length > 40) {
+            emailError.textContent = 'Электронная почта не должна превышать 40 символов.';
+        } else if (!isValidEmail(this.value)) {
+            emailError.textContent = 'Пожалуйста, введите действительный адрес электронной почты.';
+        } else {
+            emailError.textContent = '';
+        }
+    });
+
+    passwordInput.addEventListener('input', function() {
+        if (this.value.length < 8) {
+            passwordError.textContent = 'Пароль должен содержать не менее 8 символов.';
+        } else if (this.value.length > 30) {
+            passwordError.textContent = 'Пароль не должен превышать 30 символов.';
+        } else {
+            passwordError.textContent = '';
+        }
+    });
+
+    document.getElementById('loginForm').addEventListener('click', function(e) {
+        if (emailError.textContent || passwordError.textContent) {
+            e.preventDefault();
+        } 
+    });
+</script>
+</body>
+</html>

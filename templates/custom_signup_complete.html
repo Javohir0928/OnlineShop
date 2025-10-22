@@ -1,0 +1,13 @@
+{% load static %}
+{% load poll_extras %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Профиль пользователя</title>
+</head>
+<body>
+    <h1>Добро пожаловать, {{ request.user.username }}!</h1>
+    <p>Вы вошли через GitHub.</p>
+</body>
+</html>

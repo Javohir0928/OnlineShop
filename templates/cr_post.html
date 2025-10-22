@@ -1,0 +1,2288 @@
+{% load static %}
+{% load poll_extras %}
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <title>{% block title %} Онлайн магазин {% endblock title %}</title>
+    <style>
+        body {
+            background-color: aqua;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .name_block {
+            height: 80px;
+            width: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            background-color: #002F34;
+        }
+
+
+        .site_name {
+            margin-left: 15%;
+            line-height: 55px;
+            color: rgba(14, 237, 245, 0.952);
+            position: absolute;
+            left: 0;    
+            top: 0;
+        }
+
+        .mess_block {
+            margin-left: 50%;
+            text-decoration: none;
+            color: white;
+            margin-top: 30px;
+            position: absolute;
+            left: 0;
+            top: 0;
+
+        }   
+
+        .mess_block img {
+            width: auto;
+            height: 100%;
+            max-height: 30px;
+            vertical-align: middle;
+        }
+
+        .prof_block {
+            margin-left: 65%;
+            text-decoration: none;
+            color: white;
+            margin-top: 30px;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .prof_block img {
+            width: auto;
+            height: 100%;
+            max-height: 30px;
+            vertical-align: middle;
+        }
+
+        .rectangle-button {
+            background-color: white; /* Цвет фона кнопки */
+            color: #002F34; /* Цвет текста кнопки */
+            padding: 15px 20px; /* Внутренние отступы кнопки */
+            border: none; /* Убираем границу кнопки */
+            border-radius: 5px; /* Скругление углов */
+            font-size: 16px; /* Размер текста кнопки */
+            cursor: pointer; /* Изменяем вид курсора при наведении на кнопку */
+            position: absolute;
+            margin-top: 18px;
+            margin-left: 80%;
+            top: 0;
+            left: 0;
+        }
+
+        .text_site_block {
+          width: 96%;
+          height: auto;
+          margin: 0 auto;
+          margin-top: 30px;
+          color: #002F34;
+        }
+
+        .product_name {
+          width: 96%;
+          height: 350px;
+          border-radius:2px ;
+          background-color: white;
+          margin: 0 auto;
+          padding-top: 20px;
+        }
+
+        .blocks_in_f {
+          width: 95%;
+          height: 80%;
+          margin: 0 auto;
+        }
+
+        .block_with_input {
+          width: 525px;
+          height: 24%;
+        }
+
+
+        #block1_in_post {
+          width: 100%;
+          padding: 10px 15px;
+          font-size: 16px;
+        }
+
+        input {
+          width: 100%;
+          height: 100%;
+          background-color: rgb(242, 244, 245);
+          border-radius: 3px;
+          padding-left: 15px;
+          font-family: Arial, sans-serif; /* Пример использования шрифта */
+          font-size: 18px; /* Пример размера шрифта */
+          line-height: 1.5; /* Пример межстрочного интервала */
+          box-sizing: border-box; /* Учитываем padding в общей ширине */
+          outline: none;
+          border: none;
+        }
+
+        .input_info {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          width: 525px;
+          margin-top: 10px;
+          margin-bottom: 10px;
+          font-size: 14px;
+          color: gray;
+        }
+
+        .block_with_categ {
+          height: 24%;
+          width: 360px;
+          background-color: rgb(242, 244, 245);
+          border: none;
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 0 10px;
+        }
+
+        .button-text {
+          font-size: 16px;
+        }
+
+        #arrow-icon {
+          font-size: 20px;
+        }
+
+        .block_with_photo {
+            width: 96%;
+            /* max-width: 1200px; */
+            height: auto;
+            min-height: 500px;
+            border-radius: 4px;
+            background-color: white;
+            margin: 0 auto;
+            margin-top: 30px;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .block_wh_img {
+            width: 100%;
+            height: auto;
+            position: relative;
+        }
+
+        .text_name_photo {
+            font-size: 26px;
+            color: #002F34;
+            margin-bottom: 10px;
+        }
+
+        .photos_parts {
+            width: 100%;
+            height: auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .photos_item {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+        }
+
+        .photos_item button {
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+            border: none;
+            background-color: white;
+            padding: 0;
+        }
+
+        .photos_item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        @media (max-width: 1024px) {
+            .photos_parts {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .photos_parts {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .text_name_photo {
+                font-size: 22px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .photos_parts {
+                grid-template-columns: repeat(1, 1fr);
+            }
+            
+            .text_name_photo {
+                font-size: 20px;
+            }
+            
+            .del_button {
+                width: 100%;
+            }
+        }
+
+
+        .description-block {
+            width: 96%;
+            height: auto;
+            margin: 0 auto;
+            margin-top: 30px;
+            background-color: white;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .description-block h2 {
+            font-size: 20px;
+            color: #002F34;
+            margin-bottom: 10px;
+        }
+
+        #description {
+            width: 96%;
+            height: 400px;
+            padding: 15px;
+            background-color: rgb(242, 244, 245);
+            border: none;
+            border-radius: 4px;
+            resize: none;
+            font-size: 18px;
+            outline: none;
+        }
+
+        #description::placeholder {
+            color: #002F34;
+            font-size: 18px;
+        }
+
+        .character-count {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+            font-size: 16px;
+            color: #002F34;
+        }
+
+        .town_block {
+          width: 96%;
+          height: 200px;
+          background-color: white;
+          border-radius: 3px;
+          margin: 0 auto;
+          margin-top: 30px;
+        }
+
+        .town_prc {
+          width: 96%;
+          height: 72%;
+          position: relative;
+          top: 28%;
+          left: 3%;
+        }
+
+        .town_input {
+          width: 40%;
+          height: 50%;
+          background-color: rgb(242, 244, 245);
+        }
+
+
+        .personals_block {
+          width: 96%;
+          height: 440px;
+          background-color: white;
+          border-radius: 3px;
+          margin: 0 auto;
+          margin-top: 30px;
+        }
+
+        .inform_block {
+          width: 96%;
+          height: 94%;
+          position: relative;
+          top: 6%;
+          left: 4%;
+        }
+
+        .person_input {
+          width: 380px;
+          height: 15%;
+          background-color: #f5f5f5;
+          border-radius: 3px;
+          white-space: nowrap;        
+          overflow: hidden;          
+          text-overflow: ellipsis; 
+          display: flex;  
+          align-items: center;  
+          padding: 10px;             
+          box-sizing: border-box;
+          color: gray;
+        }
+
+        .person_gm_input {
+          width: 380px;
+          height: 15%;
+          background-color: #f5f5f5;
+          border-radius: 3px;
+          white-space: nowrap;      
+          overflow: hidden;          
+          text-overflow: ellipsis;   
+          display: flex;  
+          align-items: center;  
+          padding: 10px;             
+          box-sizing: border-box;
+          color: gray;
+        }
+
+        .person_num_input {
+          width: 380px;
+          height: 15%;
+          border-radius: 3px;
+        }
+
+        .input_num {
+          width: 100%;
+          height: 100%;
+          background-color: rgb(242, 244, 245);
+        }
+
+        .finish_block {
+          width: 96%;
+          height: 100px;
+          background-color: white;
+          border-radius: 3px;
+          margin: 0 auto;
+          margin-top: 30px;
+        }
+
+        .finish_block_with_button {
+          width: 96%;
+          height: 80%;
+          position: relative;
+          left: 2%;
+          top: 20%;
+          display: flex;
+          justify-content: flex-end;
+        }
+
+        .button_finish {
+          width: 20%;
+          height: 70%;
+          background-color: #002F34;
+          color: white;
+          padding: 15px 20px;
+          border: none;
+          border-radius: 3px;
+          font-size: 16px;
+          cursor: pointer;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: none;
+            z-index: 1000;
+        }
+
+        .block_categories {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            display: none;
+            z-index: 1001;
+            max-width: 90%;
+            width: 600px;
+        }
+
+        .block_in_categories {
+            position: relative;
+        }
+
+        #close_button {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        #close_button img {
+            width: 20px;
+            height: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #002F34;
+            font-family: Arial, sans-serif;
+            margin-bottom: 20px;
+        }
+
+        .categories_grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .category_item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: #FFE4E1;
+            border: none;
+            border-radius: 10px;
+            padding: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .category_item:hover {
+            background-color: #FFD1DC;
+        }
+
+        .category_item img {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .category_item h3 {
+            margin-top: 10px;
+            font-size: 14px;
+            text-align: center;
+            color: #002F34;
+        }
+
+        #close_button {
+            position: absolute;
+            top: -20px;
+            right: 10px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 24px;
+            color: #002F34;
+            padding: 0;
+            line-height: 1;
+        }
+
+        #close_button:hover {
+            color: #FF5A5F;
+        }
+
+        .block_with_categ {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 10px;
+          box-sizing: border-box;
+        }
+
+        .open_categ_block {
+          display: flex;
+          align-items: center;
+        }
+
+        .open_categ_block img {
+          width: 50px;
+          height: 50px;
+          border-radius: 50%;
+          object-fit: cover;
+          margin-right: 10px;
+        }
+
+        .block_categ_texts {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .block_categ_texts h3,
+        .block_categ_texts h2 {
+          margin: 0;
+        }
+
+        .block_categ_texts h3 {
+          font-size: 16px;
+          color: #333;
+        }
+
+        .block_categ_texts h2 {
+          font-size: 14px;
+          color: #002F34;
+        }
+
+
+        .all_count {
+          display: none;
+          width: 96%;
+          height: 250px;
+          border-radius: 5px;
+          background-color: white;
+          margin: 0 auto;
+          margin-top: 30px;
+        }
+
+        .into_count {
+          width: 96%;
+          height: 72%;
+          position: relative;
+          left: 2%;
+          top: 14%;
+/*          background-color: yellow;*/
+        }
+
+        .count_button {
+          width: 140px;
+          height: 25%;
+          background-color: #002F34;
+          border-radius: 3px;
+        }
+
+        .div_count {
+          width: 35%;
+          height: 30%;
+/*          background-color: green;*/
+        }
+
+        .count_input {
+          width: 400px;
+          height: 40px;
+          border-radius: 3px;
+          background-color: rgb(242, 244, 245);
+          margin: 0;
+          display: flex;
+          align-items: center;
+          padding: 10px;
+        }
+
+        .currency {
+            font-size: 22px;
+            /* font-weight: bold; */
+            margin-left: 10px;
+        }
+
+        .count_val {
+          width: 35%;
+          height: 100%;
+          background-color: rgb(242, 244, 245);
+          border-radius: 3px;
+          position: relative;
+          left: 65%;
+          bottom: 100%;
+        }
+
+        .count_val p {
+          margin: 0;
+        }
+
+        .val_button {
+          width: 100%;
+          height: 100%;
+          border: none;
+          cursor: pointer;
+          background-color: inherit;
+        }
+
+        .anim_block {
+          width: 200px;
+          height: 200px;
+          background-color: brown;
+          display: none;
+        }
+
+        #anim_block {
+          transition: height 0.5s ease;
+        }
+
+        .accept_block {
+          display: none;
+          height: 400px;
+          width: 60%;
+          margin-top: 5%;
+          background-color: white;
+          position: absolute;
+          left: 20%;
+          z-index: 10;
+        }
+
+
+        .accept_el {
+          width: 90%;
+          height: 80%;
+          position: relative;
+          left: 5%;
+        }
+
+        .accept_main_text {
+          text-align: center;
+          color: #002F34;
+        }
+
+        .accept_img {
+          width: 100%;
+          height: 85%;
+        }
+
+
+        .accept_des {
+          position: absolute;
+          width: 48%;
+          height: 85%;
+          left: 52%;
+        }
+
+        .accept_des_main_name {
+          text-align: center;
+        }
+
+        .accept_des p {
+          word-wrap: break-word;
+        }
+
+        .accept_button {
+          position: absolute;
+          display: flex;
+          justify-content: space-between;
+          width: 50%;
+          height: 14%;
+          left: 55%;
+/*          background-color: red;*/
+        }
+
+        .accept_block button {
+          width: 48%;
+          border: none;
+          cursor: pointer;
+          margin: 0 2px;
+          padding: 10px 20px;
+          border-radius: 3px;
+        }
+
+        #centeredBlock {
+          display: none;
+          width: 300px;
+          height: 400px;
+          border-radius: 5px;
+          background-color: white;
+          position: fixed;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          z-index: 12;
+        }
+
+        #overway {
+          display: none;
+          width: 100%;
+          height: 100%;
+          position: fixed;
+          bottom: 0.00001%;
+          background-color: rgba(0, 0, 0, 0.9);
+          z-index: 10;
+        }
+
+        #pay_bill {
+          width: 100%;
+          height: 12%;
+          position: relative;
+          top: 3%;
+        }
+
+        #card-element {
+          display: block;
+          margin: 10px 8px; /* Добавьте отступы по вашему усмотрению */
+          padding: 10px;
+          border: 1px solid #ccc;
+          border-radius: 5px;
+          font-size: 16px;
+          color: #555;
+          background-color: #fff;
+        }
+
+        .close_bill {
+          width: 8%;
+          height: 20px;
+          position: relative;
+          left: 92%;
+          top: 4px;
+        }
+
+        .bill_prc {
+          width: 96%;
+          height: 10%;
+          position: relative;
+          left: 2%;
+        }
+
+        .inp_price {
+          width: 96%;
+          height: 100%;
+          padding-left: 8px;
+          outline: none;
+          border-radius: 5px;
+          border: 1px solid #ccc;
+          font-size: 16px;
+          color: #555;
+        }
+
+
+        .submit-button {
+          width: 70%;
+          height: 10%;
+          position: relative;
+          left: 15%;
+          background-color: #32e205;
+          cursor: pointer;
+          color: white;
+          border-radius: 5px;
+          font-size: 16px;
+          border: none;
+          top: 10px;
+        }
+
+        .submit-button:hover {
+          background-color: #62e641;
+        }
+
+
+        .header {
+            background-color: #002F34;
+            color: #fff;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            height: 50px;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            margin-right: auto;
+            position: relative;
+            left: 25px; /* чтобы левая часть была выровнена влево */
+        }
+        .message,
+        .profile {
+            margin-right: 50px;
+            font-size: 18px;
+        }
+
+        .profile {
+            cursor: pointer;
+            position: relative;
+        }
+
+        .hidden-content {
+            position: absolute;
+            width: 220px;
+            margin-top: 20px;
+            background-color: white;
+            color: black;
+            border-radius: 5px;
+            transition: max-height 0.3s ease-out; /* Плавная анимация для максимальной высоты */
+            max-height: 0;
+            overflow: hidden;
+        }
+
+        .create-button {
+            background-color: white;
+            color: #002F34;;
+            border: 4px solid transparent;
+            padding: 10px 20px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            margin-right: 20px;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+
+        .create-button:hover {
+            border-color: white;
+            background-color: #002F34;
+            color: white;
+        }
+
+        .profile-block2 {
+            width: 220px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            font-family: Arial, sans-serif;
+        }
+
+        .header2 {
+            font-size: 18px;
+            font-weight: bold;
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        .content2 {
+            font-size: 16px;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        ul li {
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+
+        .line2 {
+            border: none;
+            border-top: 1px solid #ccc;
+            margin: 10px 0;
+        }
+
+        .balance2 {
+            margin-top: 10px;
+            color: #555;
+        }
+
+        .logout2 {
+            margin-top: 5px;
+            color: #555;
+            cursor: pointer;
+        }
+
+        .logout:hover,
+        ul li:hover {
+            background-color: #e0f7d4; /* светло-зеленый цвет */
+        }
+
+        @media screen and (max-width: 1000px) {
+            .message,
+            .profile {
+                font-size: 17px;
+                margin-right: 15px;
+            }
+
+            .create-button {
+                font-size: 15px;
+            }
+        }
+
+
+        header {
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            height: 50px;
+            background-color: #002F34;
+            color: #fff;
+        }
+
+        .exit {
+            font-size: 18px;
+        }
+
+        .menu-icon {
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .site-name {
+            font-weight: bold;
+            font-size: 24px;
+        }
+
+        .side-menu {
+            display: none;
+            position: fixed;
+            left: -50%;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            background-color: white;
+            transition: 0.3s;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.2);
+            z-index: 5;
+        }
+
+        .side-menu.open {
+            left: 0;
+        }
+
+        .menu-header {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            background-color: #f0f0f0;
+        }
+
+        .close-icon {
+            font-size: 24px;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        .menu-site-name {
+            font-weight: bold;
+        }
+
+        .side-menu ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .side-menu li {
+            padding: 10px 20px;
+        }
+
+        @media screen and (max-width: 600px) {
+
+            #create_text {
+              text-align: center;
+            }
+
+            .photos_parts {
+              display: flex;
+              overflow-x: auto;
+              scroll-padding: 0 20px;
+              padding: 20px 0;
+              gap: 10px; /* уменьшаем gap для более компактного размещения */
+              flex-wrap: nowrap;
+              -webkit-overflow-scrolling: touch;
+              scrollbar-width: thin;
+              scrollbar-color: #888 #f1f1f1;
+          }
+
+          .photos_item {
+              flex: 0 0 auto; /* изменяем на auto для лучшей адаптивности */
+              width: 200px; /* фиксированная ширина элемента */
+              height: 200px; /* фиксированная высота для поддержания квадратной формы */
+          }
+
+          .photos_item img,
+          .photos_item button {
+              width: 100%;
+              height: 100%;
+              object-fit: cover; /* обеспечивает заполнение всего контейнера изображением */
+          }
+
+          /* Стилизация скроллбара */
+          .photos_item::-webkit-scrollbar {
+              height: 8px;
+          }
+
+          .photos_item::-webkit-scrollbar-track {
+              background: #f1f1f1;
+              border-radius: 10px;
+          }
+
+          .photos_item::-webkit-scrollbar-thumb {
+              background: #888;
+              border-radius: 10px;
+          }
+
+          .photos_item::-webkit-scrollbar-thumb:hover {
+              background: #555;
+          }
+        
+        }
+
+
+        header {
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            height: 50px;
+            background-color: #002F34;
+            color: #fff;
+        }
+
+        .exit {
+            font-size: 18px;
+        }
+
+        .menu-icon {
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .site-name {
+            font-weight: bold;
+            font-size: 24px;
+        }
+
+        .side-menu {
+            display: none;
+            position: fixed;
+            left: -50%;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            background-color: white;
+            transition: 0.3s;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.2);
+            z-index: 5;
+        }
+
+        .side-menu.open {
+            left: 0;
+        }
+
+        .menu-header {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            background-color: #f0f0f0;
+        }
+
+        .close-icon {
+            font-size: 24px;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        .menu-site-name {
+            font-weight: bold;
+        }
+
+        .side-menu ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .side-menu li {
+            padding: 10px 20px;
+        }
+
+        @media screen and (max-width: 900px) {
+          .block_des_input {
+            width: 800px;
+          }
+
+          .finish_block_with_button {
+            justify-content: center;
+          }
+
+          .button_finish {
+            width: 180px; /* Увеличиваем ширину кнопки для лучшей видимости на мобильных устройствах */
+          }
+        }
+
+        @media screen and (max-width: 670px) {
+            html, body {
+                overflow-x: hidden;
+                width: 100%;
+                position: relative;
+            }
+
+            header {
+                display: flex;
+            }
+
+            .side-menu {
+                display: block;
+            }
+
+            .header {
+                display: none;
+            }
+        }
+
+        @media screen and (max-width: 600px) {
+            .block_with_input {
+              width: 98%;
+            }
+
+            .input_info {
+              width: 98%;
+            }
+
+            .block_with_categ {
+              width: 98%;
+            }
+
+            .description-block {
+              padding-left: 10px;
+            }
+
+            #description {
+              width: 94%;
+            }
+
+            .town_prc {
+              width: 240%;
+            }
+
+            .person_input {
+              width: 98%;
+            }
+
+            .person_gm_input {
+              width: 98%;
+            }
+
+            .person_num_input {
+              width: 98%;
+            }
+
+            .count_input {
+              width: 270%;
+            }
+
+            #er3 {
+              font-size: 14px;
+            }
+
+            .block_categories {
+              position: fixed;
+              top: 0;
+              left: 0;
+              right: 0;
+              bottom: 0;
+              width: 100%;
+              height: 100%;
+              max-width: none;
+              transform: none;
+              background-color: white;
+              overflow-y: auto;
+            }
+
+            .block_in_categories h1 {
+              text-align: center;
+              margin-top: 40px;
+              margin-bottom: 30px;
+            }
+
+            #close_button {
+              top: -30px;
+              right: 25px;
+              font-size: 30px;
+            }
+
+            .categories_grid {
+              display: flex;
+              flex-direction: column;
+              gap: 10px;
+              padding: 0 15px 0 5px;
+            }
+
+            .category_item {
+              display: flex;
+              flex-direction: row;
+              align-items: center;
+              justify-content: space-between;
+              padding: 15px 10px;
+              border-radius: 8px;
+            }
+
+            .category_item img {
+              width: 50px;
+              height: 50px;
+              margin-right: 15px;
+            }
+
+            .category_item h3 {
+              flex-grow: 1;
+              text-align: left;
+              margin: 0;
+            }
+
+            .category_item::after {
+              content: '\f054';
+              font-family: 'Font Awesome 5 Free';
+              font-weight: 900;
+              font-size: 18px;
+              color: #002F34;
+            }
+
+            /* Разные цвета для категорий */
+            .category_item:nth-child(1) { background-color: #FFE4E1; }
+            .category_item:nth-child(2) { background-color: #E6E6FA; }
+            .category_item:nth-child(3) { background-color: #F0FFF0; }
+            .category_item:nth-child(4) { background-color: #FFF0F5; }
+            .category_item:nth-child(5) { background-color: #F0FFFF; }
+            .category_item:nth-child(6) { background-color: #FFF5E6; }
+            .category_item:nth-child(7) { background-color: #F5F5F5; }
+            .category_item:nth-child(8) { background-color: #E6F3FF; }
+        }
+    </style>
+</head>
+<body>
+  <div id="fones" class="overlay"></div>
+  <div>
+    <div id="block_categories" class="block_categories">
+      <div class="block_in_categories">
+        <button id="close_button" onclick="close_block()">
+          <img src="/static/images/ctg_cls.jpg" alt="Close">
+        </button>
+        <h1>Выберите категорию</h1>
+        <div class="categories_grid">
+          <button class="category_item" onclick="babies()">
+            <img src="/static/images/babies.jpg" alt="Детский мир">
+            <h3>Детский мир</h3>
+          </button>
+          <button class="category_item" onclick="cars()">
+            <img src="/static/images/cars.png" alt="Транспорт">
+            <h3>Транспорт</h3>
+          </button>
+          <button class="category_item" onclick="animals()">
+            <img src="/static/images/animals.jpg" alt="Животные">
+            <h3>Животные</h3>
+          </button>
+          <button class="category_item" onclick="furniture()">
+            <img src="/static/images/mebels.jpg" alt="Мебель">
+            <h3>Мебель</h3>
+          </button>
+          <button class="category_item" onclick="tecnic()">
+            <img src="/static/images/electronics.jpeg" alt="Техника">
+            <h3>Техника</h3>
+          </button>
+          <button class="category_item" onclick="clothes()">
+            <img src="/static/images/clothes.jpg" alt="Одежда">
+            <h3>Одежда</h3>
+          </button>
+          <button class="category_item" onclick="sport()">
+            <img src="/static/images/sport.jpg" alt="Спорт">
+            <h3>Спорт</h3>
+          </button>
+          <button class="category_item" onclick="work()">
+            <img src="/static/images/works.png" alt="Работа">
+            <h3>Работа</h3>
+          </button>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="header">
+      <div class="logo">
+        <a href="{% url 'main_pg' %}" style="all: unset; cursor: pointer;">TSHOP</a>
+      </div>
+      <div class="message"><a href="{% url 'main_chat_user' %}" style="all: unset; cursor: pointer;">Сообщения</a></div>
+      <div class="profile" id="profileLink">
+          <a href="{% url 'get_post_el' %}" style="all: unset;">Ваш профиль</a>
+          <div class="hidden-content">
+              <div class="profile-block2">
+                  <div class="header2"><a href="{% url 'get_post_el' %}" style="all: unset;">Ваш профиль</a></div>
+                  <div class="content2">
+                      <ul>
+                          <li><a href="{% url 'gener_products' %}" style="all: unset;">Объявления</a></li>
+                          <li><a href="{% url 'main_chat_user' %}" style="all: unset;">Сообщения</a></li>
+                          <li><a href="{% url 'buy_the_post2' %}" style="all: unset;">Платежи</a></li>
+                          <li><button style="all: unset;" onclick="crt_pay_block()">Пополнить баланс</button></li>
+                      </ul>
+                      <hr class="line2">
+                      <div class="balance2">Баланс: {{ request.user|return_bill_quantity }}$</div>
+                      <div class="logout2">
+                        <form method="POST" action="{% url 'log_out' %}">
+                          {% csrf_token %}
+                          <button style="all: unset;">Выход</button>
+                        </form>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+      <form method="POST" action="{% url 'cr_post' %}" style="display: inline; margin: 0;">
+          {% csrf_token %}
+          <button class="create-button">Создать объявление</button>
+      </form>
+    </div>
+
+    <header>
+      <div class="menu-icon">&#9776;</div>
+      <div class="site-name">
+        <a href="{% url 'main_pg' %}" style="all: unset; cursor: pointer;">TSHOP</a>
+      </div>
+      <div class="exit">
+        <form method="POST" action="{% url 'log_out' %}">
+          {% csrf_token %}
+          <button style="all: unset; cursor: pointer;">Выход</button>
+        </form>
+      </div>
+    </header>
+
+    <nav id="sideMenu" class="side-menu">
+      <div class="menu-header">
+          <span class="close-icon">&times;</span>
+          <span class="menu-site-name">
+            <a href="{% url 'main_pg' %}" style="all: unset; cursor: pointer;">TSHOP</a>
+          </span>
+      </div>
+      <ul>
+          <li><a href="{% url 'get_post_el' %}" style="all: unset;">Мой профиль</a></li>
+          <li><a href="{% url 'main_chat_user' %}" style="all: unset;">Сообщения</a></li>
+          <li><a href="{% url 'gener_products' %}" style="all: unset;">Объявления</a></li>
+          <li><a href="{% url 'buy_the_post2' %}" style="all: unset;">Платежи</a></li>
+          <li><button style="all: unset;" onclick="crt_pay_block()">Пополнить баланс</button></li>
+      </ul>
+      <hr>
+      <ul>
+          <li>Баланс: {{ request.user|return_bill_quantity }}$</li>
+          <li>
+            <form method="POST" action="{% url 'log_out' %}">
+              {% csrf_token %}
+              <button style="all: unset;">Выход</button>
+            </form>
+          </li>
+      </ul>
+    </nav>
+
+    <div class="text_site_block">
+      <h1 id="create_text"><font face="Arial">Создать объявление</font></h1>
+    </div>
+    
+    <div class="product_name">
+      <div class="blocks_in_f">
+        <h2 style="color: #002F34; font-size: 20px;" id="describe_text"><font face="Arial">Опишите в подробностях</font></h2>
+        <p>Укажите название*</p>
+        <div class="block_with_input">
+          <input id="block1_in_post" type="text" name="prod_name" placeholder="Например, Мерседес самый дешевый" maxlength="70">
+        </div>
+        <div class="input_info">
+          <span id="errorText">Введите не менее 16 символов</span>
+          <span id="charCount">0/70</span>
+        </div>
+        <p>Категория*</p>
+        <button class="block_with_categ" onclick="open_categ()" id="open_categ">
+          <span class="button-text">Выберите категорию</span>
+          <i class="fas fa-chevron-down dropdown-icon" id="arrow-icon"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="block_with_photo">
+      <h1 id="h1"></h1>
+      <div class="block_wh_img">
+          <p class="text_name_photo"><font face="Arial">Фото</font></p>
+          <p style="color: dimgray;">Первое фото будет на обложке объявления.</p>
+          <div class="photos_parts" id="cont_butt">
+              <div class="photos_item">
+                  <button id="choose-image1" onclick="cr_post1()">
+                      <img src="/static/images/down_photo.png" id="src_name1" alt="Photo 1">
+                  </button>
+              </div>
+              <div class="photos_item">
+                  <button id="choose-image2" onclick="cr_post2()">
+                      <img src="/static/images/down_photo.png" id="src_name1" alt="Photo 1">
+                  </button>
+              </div>
+              <div class="photos_item">
+                  <button id="choose-image3" onclick="cr_post3()">
+                      <img src="/static/images/down_photo.png" id="src_name1" alt="Photo 1">
+                  </button>
+              </div>
+              <div class="photos_item">
+                  <button id="choose-image4" onclick="cr_post4()">
+                      <img src="/static/images/down_photo.png" id="src_name1" alt="Photo 1">
+                  </button>
+              </div>
+              <div class="photos_item">
+                  <button id="choose-image5" onclick="cr_post5()">
+                      <img src="/static/images/down_photo.png" id="src_name1" alt="Photo 1">
+                  </button>
+              </div>
+              <div class="photos_item">
+                  <button id="choose-image6" onclick="cr_post6()">
+                      <img src="/static/images/down_photo.png" id="src_name1" alt="Photo 1">
+                  </button>
+              </div>
+              <div class="photos_item">
+                  <button id="choose-image7" onclick="cr_post7()">
+                      <img src="/static/images/down_photo.png" id="src_name1" alt="Photo 1">
+                  </button>
+              </div>
+              <div class="photos_item">
+                  <button id="choose-image8" onclick="cr_post8()">
+                      <img src="/static/images/down_photo.png" id="src_name1" alt="Photo 1">
+                  </button>
+              </div>
+          </div>
+      </div>
+    </div>
+
+    <div class="description-block">
+        <h2>Описание*</h2>
+        <textarea id="description" placeholder="Напишите описание к своему объявлению"></textarea>
+        <div class="character-count">
+            <span id="char-text">Введите не менее 40 символов</span>
+            <span id="char-count">0/900</span>
+        </div>
+    </div>
+
+
+    <div id="all_count" class="all_count">
+      <div class="into_count">
+        <div class="count_button" >
+          <h3 style="color: white; text-align: center; position: relative; top: 25%;"><font face="Arial">Цена</font></h3>
+        </div>
+        <p>Цена*</p>
+        <div class="div_count">
+          <div class="count_input">
+            <input id="block3_in_post" type="text" style="width: 100%; height: 100%; background-color: rgb(242, 244, 245);">
+            <span class="currency">USD</span>
+          </div>
+          <p id="er3" >Введите цену продукта.</p>
+        </div>
+      </div>
+    </div>
+    <div class="town_block">
+      <div class="town_prc">
+        <p>Местоположение*</p>
+        <input id="block4_in_post" type="text" placeholder="Название города" class="town_input">
+        <p id="er4" style="display: none; color: red;">Введите имя своего города</p>
+      </div>
+    </div>
+
+    <div class="accept_block" id="accept_block"></div>
+
+    <div class="personals_block">
+      <div class="inform_block">
+        <h2 style="color: #002F34;">Контактная информация</h2>
+        <p>Контрактное лицо</p>
+        {% if user_name %}
+          <div class="person_input">
+            <h3 class="text_in_pers">{{ user_name }}</h3>
+          </div>
+          <p>Email-адрес</p>
+          <div class="person_gm_input">
+            <h3 class="text_in_gm_pers">{{ request.user }}</h3>
+          </div>
+          <p>Номер телефона</p>
+          <div class="person_num_input">
+            <input id="block5_in_post" type="text" class="input_num">
+            <p id="er5" style="display: none; color: red;">Укажите верный номер</p>
+          </div>
+        {% else %}
+          <div class="person_input">
+            <h3 class="text_in_pers">{{ user_less }}</h3>
+          </div>
+          <p>Email-адрес</p>
+          <div class="person_gm_input">
+            <h3 class="text_in_gm_pers">{{ user_less }}</h3>
+          </div>
+          <p>Номер телефона</p>
+          <div class="person_num_input">
+            <input id="block5_in_post" type="text" class="input_num">
+            <p id="er5" style="display: none; color: red;">Укажите верный номер</p>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <form method="POST" action="{% url 'get_post_el' %}">
+      {% csrf_token %}
+      <input style="display: none" type="hidden" id="send_value1" name="send_value1">
+      <input style="display: none" type="hidden" id="send_value2" name="send_value2">
+      <input style="display: none" type="hidden" id="send_value3" name="send_value3">
+      <input style="display: none" type="hidden" id="send_value4" name="send_value4">
+      <input style="display: none" type="hidden" id="send_value5" name="send_value5">
+
+      <input style="display: none" type="hidden" id="send_categ1" name="send_categ1">
+
+      <input style="display: none" type="hidden" id="send_png1" name="send_png1">
+      <input style="display: none" type="hidden" id="send_png2" name="send_png2">
+      <input style="display: none" type="hidden" id="send_png3" name="send_png3">
+      <input style="display: none" type="hidden" id="send_png4" name="send_png4">
+      <input style="display: none" type="hidden" id="send_png5" name="send_png5">
+      <input style="display: none" type="hidden" id="send_png6" name="send_png6">
+      <input style="display: none" type="hidden" id="send_png7" name="send_png7">
+      <input style="display: none" type="hidden" id="send_png8" name="send_png8">
+
+      <div class="finish_block">
+        <div class="finish_block_with_button">
+          <button id="finished_post_button" class="button_finish" disabled>Опубликовать</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <div id="centeredBlock">
+      <div class="close_bill">
+          <button id="close_bt" onclick="close_bill()" style="background-color: inherit; outline: none; border: none; cursor: pointer;">
+            <img src="/static/images/ctg_cls.jpg" width="100%">
+          </button>
+      </div>
+
+      <div id="pay_bill">
+        <h2 style="text-align: center;"><font face="Arial">Пополнение баланса</font></h2>
+      </div>
+
+      <form id="payment-form" method="POST" action="{% url 'create_checkout' %}" style="display: inline; margin: 0;">
+        {% csrf_token %}
+        <p style="margin-left: 8px;">Введите цену</p>
+        <div class="bill_prc">
+          <!-- <p>Введите цену</p> -->
+          <input id="inp_price" class="inp_price" name="inp_price" placeholder="Введите цену $" style="text-indent: 0;">
+        </div>
+        <p style="margin-left: 8px; color: red;" id="errorText"></p>
+
+        <div class="form-group">
+          <label for="card-element">
+            <p style="margin-left: 8px;">Введите данные вашей карты:</p>
+          </label>
+          <div id="card-element">
+            <!-- Вставь сюда элемент для ввода данных карты -->
+          </div>
+          <div id="card-errors" role="alert" style="margin-left: 8px; color: red;"></div>
+        </div>
+
+        <button id="submit-button" class="submit-button">Оплатить</button>
+     </form>
+  </div>  
+
+  <div id="overway"></div>
+
+
+<script src="https://js.stripe.com/v3/"></script>
+<script src="{% static 'js/pay_anim.js' %}"></script>
+<script>
+  const textarea = document.getElementById('description');
+  const charCount = document.getElementById('char-count');
+  const charText = document.getElementById('char-text');
+
+  textarea.addEventListener('input', function() {
+      const length = this.value.length;
+      charCount.textContent = `${length}/900`;
+
+      if (length < 40) {
+        charText.style.color = 'red';
+      } else {
+        charText.style.color = 'green';
+      }
+  });
+</script>
+<script>
+  document.getElementById("submit-button").addEventListener("click", function(event) {
+    var input = document.getElementById("inp_price").value;
+    var errorText = document.getElementById("errorText");
+
+    // Проверяем, было ли что-то введено
+    if (input.trim() === "") {
+        errorText.innerText = "Вы не ввели цену для пополнения!";
+        event.preventDefault(); // Останавливаем отправку формы
+        return;
+    }
+
+    // Проверяем, является ли введенное значение числом
+    if (isNaN(input)) {
+        errorText.innerText = "Пожалуйста, введитие корректную цену!";
+        event.preventDefault(); // Останавливаем отправку формы
+        return;
+    }
+
+    if (!Number.isInteger(Number(input)) || Number(input) <= 0) {
+        errorText.innerText = "Ошибка: Введенное значение должно быть целым положительным числом.";
+        event.preventDefault(); // Останавливаем отправку формы
+        return;
+    }
+
+    if (/^\+|\-/.test(input)) {
+      errorText.innerText = "Пожалуйста, введитие корректную цену!";
+      event.preventDefault(); // Останавливаем отправку формы
+      return;
+    }
+
+    // Если ввод корректен, форма будет отправлена
+  });
+</script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const container = document.getElementById('profileLink');
+        const hiddenContent = document.querySelector('.hidden-content');
+
+        container.addEventListener('mouseover', function() {
+            // hiddenContent.style.display = 'block'; // Показываем блок
+            const height = hiddenContent.scrollHeight + 'px'; // Вычисляем высоту блока
+            hiddenContent.style.maxHeight = height; // Устанавливаем максимальную высоту для плавного раскрытия
+        });
+
+        container.addEventListener('mouseleave', function() {
+            hiddenContent.style.maxHeight = '0'; // Сразу скрываем блок
+        });
+    });
+</script>
+<script src="{% static 'js/check_values.js' %}"></script>
+<script src="{% static 'js/remove_img.js' %}"></script>
+<script src="{% static 'js/open_categ.js' %}"></script>
+<script src="{% static 'js/choose_categ.js' %}"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+      const menuIcon = document.querySelector('.menu-icon');
+      const closeIcon = document.querySelector('.close-icon');
+      const sideMenu = document.getElementById('sideMenu');
+
+      menuIcon.addEventListener('click', function() {
+          sideMenu.classList.add('open');
+      });
+
+      closeIcon.addEventListener('click', function() {
+          sideMenu.classList.remove('open');
+      });
+
+      document.addEventListener('click', function(event) {
+      // Проверяем, был ли клик вне меню и не по иконке меню
+          if (!sideMenu.contains(event.target) && !menuIcon.contains(event.target)) {
+              sideMenu.classList.remove('open');
+          }
+      });
+  });
+</script>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const input = document.getElementById('block1_in_post');
+    const errorText = document.getElementById('errorText');
+    const charCount = document.getElementById('charCount');
+
+    function updateInputInfo() {
+      const currentLength = input.value.length;
+      charCount.textContent = `${currentLength}/70`;
+
+      if (currentLength > 70) {
+        errorText.textContent = 'Превышено максимальное количество символов';
+        errorText.style.color = 'red';
+      } else if (0 < currentLength & currentLength < 16) {
+        errorText.textContent = 'Введите не менее 16 символов';
+        errorText.style.color = 'red';
+      } else if (currentLength >= 16) {
+        errorText.textContent = 'Введите не менее 16 символов';
+        errorText.style.color = 'green';
+      } else {
+        errorText.textContent = 'Введите не менее 16 символов';
+        errorText.style.color = 'gray';
+      }
+    }
+
+    input.addEventListener('input', updateInputInfo);
+    updateInputInfo(); // Инициализация
+  });
+</script>
+<script>
+  function cr_post1() {
+    const chooseImageButton1 = document.getElementById('choose-image1');
+    const imageInput = document.createElement('input');
+
+    // Настраиваем элемент input
+    imageInput.type = 'file';
+    imageInput.accept = 'image/*';
+    imageInput.style.display = 'none'; // Скрываем элемент input
+
+    imageInput.click();
+
+    // Обработчик события change для элемента input
+    imageInput.addEventListener('change', () => {
+        // Получаем выбранный файл
+        const file = imageInput.files[0];
+
+        // Проверка на отмену выбора
+        if (!file) {
+        return; // Обрабатываем отмену
+        }
+
+        // Создаем FileReader для чтения файла
+        const reader = new FileReader();
+
+        // Обработчик события load для FileReader
+        reader.onload = () => {
+        // Создаем элемент img для отображения изображения
+        const image = document.createElement('img');
+        window.img_file1 = image;
+        window.file_id1 = reader.result
+        image.src = reader.result;
+        image.width = 200;
+        image.height = 150;
+        // Получаем контейнер кнопки
+        const buttonContainer = chooseImageButton1.parentElement;
+
+        // Заменяем кнопку изображением
+        buttonContainer.replaceChild(image, chooseImageButton1);
+        };
+
+        // Запускаем чтение файла
+        reader.readAsDataURL(file);
+    });
+
+    // Вставляем элемент input в DOM
+    document.body.appendChild(imageInput);
+  }
+
+
+  function cr_post2(first) {
+      if (!window.file_id1) {
+          return;
+      }
+
+
+      const chooseImageButton1 = document.getElementById('choose-image2');
+      const imageInput = document.createElement('input');
+
+      // Настраиваем элемент input
+      imageInput.type = 'file';
+      imageInput.accept = 'image/*';
+      imageInput.style.display = 'none'; // Скрываем элемент input
+
+      imageInput.click();
+
+      // Обработчик события change для элемента input
+      imageInput.addEventListener('change', () => {
+          // Получаем выбранный файл
+          const file = imageInput.files[0];
+
+          // Проверка на отмену выбора
+          if (!file) {
+          return; // Обрабатываем отмену
+          }
+
+          // Создаем FileReader для чтения файла
+          const reader = new FileReader();
+
+          // Обработчик события load для FileReader
+          reader.onload = () => {
+          // Создаем элемент img для отображения изображения
+          const image = document.createElement('img');
+          window.img_file2 = image;
+          window.file_id2 = reader.result
+          image.src = reader.result;
+          image.width = 200;
+          image.height = 150;
+
+          // Получаем контейнер кнопки
+          const buttonContainer = chooseImageButton1.parentElement;
+
+          // Заменяем кнопку изображением
+          buttonContainer.replaceChild(image, chooseImageButton1);
+          };
+
+          // Запускаем чтение файла
+          reader.readAsDataURL(file);
+      });
+
+      // Вставляем элемент input в DOM
+      document.body.appendChild(imageInput);
+  }
+
+
+  function cr_post3() {
+      if (!window.file_id2) {
+          return;
+      }
+
+
+      const chooseImageButton1 = document.getElementById('choose-image3');
+      const imageInput = document.createElement('input');
+
+      // Настраиваем элемент input
+      imageInput.type = 'file';
+      imageInput.accept = 'image/*';
+      imageInput.style.display = 'none'; // Скрываем элемент input
+
+      imageInput.click();;
+
+      // Обработчик события change для элемента input
+      imageInput.addEventListener('change', () => {
+          // Получаем выбранный файл
+          const file = imageInput.files[0];
+
+          // Проверка на отмену выбора
+          if (!file) {
+          return; // Обрабатываем отмену
+          }
+
+          // Создаем FileReader для чтения файла
+          const reader = new FileReader();
+
+          // Обработчик события load для FileReader
+          reader.onload = () => {
+          // Создаем элемент img для отображения изображения
+          const image = document.createElement('img');
+          window.img_file3 = image;
+          window.file_id3 = reader.result;
+          image.src = reader.result;
+          image.width = 200;
+          image.height = 150;
+
+          // Получаем контейнер кнопки
+          const buttonContainer = chooseImageButton1.parentElement;
+
+          // Заменяем кнопку изображением
+          buttonContainer.replaceChild(image, chooseImageButton1);
+          };
+
+          // Запускаем чтение файла
+          reader.readAsDataURL(file);
+      });
+
+      // Вставляем элемент input в DOM
+      document.body.appendChild(imageInput);
+  }
+
+
+  function cr_post4() {
+      if (!window.file_id3) {
+          return;
+      }
+
+
+      const chooseImageButton1 = document.getElementById('choose-image4');
+      const imageInput = document.createElement('input');
+
+      // Настраиваем элемент input
+      imageInput.type = 'file';
+      imageInput.accept = 'image/*';
+      imageInput.style.display = 'none'; // Скрываем элемент input
+
+      imageInput.click();
+
+      // Обработчик события change для элемента input
+      imageInput.addEventListener('change', () => {
+          // Получаем выбранный файл
+          const file = imageInput.files[0];
+
+          // Проверка на отмену выбора
+          if (!file) {
+          return; // Обрабатываем отмену
+          }
+
+          // Создаем FileReader для чтения файла
+          const reader = new FileReader();
+
+          // Обработчик события load для FileReader
+          reader.onload = () => {
+          // Создаем элемент img для отображения изображения
+          const image = document.createElement('img');
+          window.img_file4 = image;
+          window.file_id4 = reader.result;
+          image.src = reader.result;
+          image.width = 200;
+          image.height = 150;
+
+          // Получаем контейнер кнопки
+          const buttonContainer = chooseImageButton1.parentElement;
+
+          // Заменяем кнопку изображением
+          buttonContainer.replaceChild(image, chooseImageButton1);
+          };
+
+          // Запускаем чтение файла
+          reader.readAsDataURL(file);
+      });
+
+      // Вставляем элемент input в DOM
+      document.body.appendChild(imageInput);
+  }
+
+
+
+  function cr_post5() {
+      if (!window.file_id4) {
+          return;
+      }
+
+
+      const chooseImageButton1 = document.getElementById('choose-image5');
+      const imageInput = document.createElement('input');
+
+      // Настраиваем элемент input
+      imageInput.type = 'file';
+      imageInput.accept = 'image/*';
+      imageInput.style.display = 'none'; // Скрываем элемент input
+
+      imageInput.click();
+
+      // Обработчик события change для элемента input
+      imageInput.addEventListener('change', () => {
+          // Получаем выбранный файл
+          const file = imageInput.files[0];
+
+          // Проверка на отмену выбора
+          if (!file) {
+          return; // Обрабатываем отмену
+          }
+
+          // Создаем FileReader для чтения файла
+          const reader = new FileReader();
+
+          // Обработчик события load для FileReader
+          reader.onload = () => {
+          // Создаем элемент img для отображения изображения
+          const image = document.createElement('img');
+          window.img_file5 = image;
+          window.file_id5 = reader.result;
+          image.src = reader.result;
+          image.width = 200;
+          image.height = 150;
+
+          // Получаем контейнер кнопки
+          const buttonContainer = chooseImageButton1.parentElement;
+
+          // Заменяем кнопку изображением
+          buttonContainer.replaceChild(image, chooseImageButton1);
+          };
+
+          // Запускаем чтение файла
+          reader.readAsDataURL(file);
+      });
+
+      // Вставляем элемент input в DOM
+      document.body.appendChild(imageInput);
+  }
+
+
+  function cr_post6() {
+      if (!window.file_id5) {
+          return;
+      }
+
+
+
+      const chooseImageButton1 = document.getElementById('choose-image6');
+      const imageInput = document.createElement('input');
+
+      // Настраиваем элемент input
+      imageInput.type = 'file';
+      imageInput.accept = 'image/*';
+      imageInput.style.display = 'none'; // Скрываем элемент input
+
+      imageInput.click();
+
+      // Обработчик события change для элемента input
+      imageInput.addEventListener('change', () => {
+          // Получаем выбранный файл
+          const file = imageInput.files[0];
+
+          // Проверка на отмену выбора
+          if (!file) {
+          return; // Обрабатываем отмену
+          }
+
+          // Создаем FileReader для чтения файла
+          const reader = new FileReader();
+
+          // Обработчик события load для FileReader
+          reader.onload = () => {
+          // Создаем элемент img для отображения изображения
+          const image = document.createElement('img');
+          window.img_file6 = image;
+          window.file_id6 = reader.result;
+          image.src = reader.result;
+          image.width = 200;
+          image.height = 150;
+
+          // Получаем контейнер кнопки
+          const buttonContainer = chooseImageButton1.parentElement;
+
+          // Заменяем кнопку изображением
+          buttonContainer.replaceChild(image, chooseImageButton1);
+          };
+
+          // Запускаем чтение файла
+          reader.readAsDataURL(file);
+      });
+
+      // Вставляем элемент input в DOM
+      document.body.appendChild(imageInput);
+  }
+
+
+
+  function cr_post7() {
+      if (!window.file_id6) {
+          return;
+      }
+
+
+
+      const chooseImageButton1 = document.getElementById('choose-image7');
+      const imageInput = document.createElement('input');
+
+      // Настраиваем элемент input
+      imageInput.type = 'file';
+      imageInput.accept = 'image/*';
+      imageInput.style.display = 'none'; // Скрываем элемент input
+
+      imageInput.click();
+
+      // Обработчик события change для элемента input
+      imageInput.addEventListener('change', () => {
+          // Получаем выбранный файл
+          const file = imageInput.files[0];
+
+          // Проверка на отмену выбора
+          if (!file) {
+          return; // Обрабатываем отмену
+          }
+
+          // Создаем FileReader для чтения файла
+          const reader = new FileReader();
+
+          // Обработчик события load для FileReader
+          reader.onload = () => {
+          // Создаем элемент img для отображения изображения
+          const image = document.createElement('img');
+          window.img_file7 = image;
+          window.file_id7 = reader.result;
+          image.src = reader.result;
+          image.width = 200;
+          image.height = 150;
+
+          // Получаем контейнер кнопки
+          const buttonContainer = chooseImageButton1.parentElement;
+
+          // Заменяем кнопку изображением
+          buttonContainer.replaceChild(image, chooseImageButton1);
+          };
+
+          // Запускаем чтение файла
+          reader.readAsDataURL(file);
+      });
+
+      // Вставляем элемент input в DOM
+      document.body.appendChild(imageInput);
+  }
+
+
+
+
+  function cr_post8() {
+      if (!window.file_id7) {
+          return;
+      }
+
+
+
+      const chooseImageButton1 = document.getElementById('choose-image8');
+      const imageInput = document.createElement('input');
+
+      // Настраиваем элемент input
+      imageInput.type = 'file';
+      imageInput.accept = 'image/*';
+      imageInput.style.display = 'none'; // Скрываем элемент input
+
+      imageInput.click();
+
+      // Обработчик события change для элемента input
+      imageInput.addEventListener('change', () => {
+          // Получаем выбранный файл
+          const file = imageInput.files[0];
+
+          // Проверка на отмену выбора
+          if (!file) {
+          return; // Обрабатываем отмену
+          }
+
+          // Создаем FileReader для чтения файла
+          const reader = new FileReader();
+
+          // Обработчик события load для FileReader
+          reader.onload = () => {
+          // Создаем элемент img для отображения изображения
+          const image = document.createElement('img');
+          window.img_file8 = image;
+          window.file_id8 = reader.result;
+          image.src = reader.result;
+          image.width = 200;
+          image.height = 150;
+
+          // Получаем контейнер кнопки
+          const buttonContainer = chooseImageButton1.parentElement;
+
+          // Заменяем кнопку изображением
+          buttonContainer.replaceChild(image, chooseImageButton1);
+          };
+
+          // Запускаем чтение файла
+          reader.readAsDataURL(file);
+      });
+
+      // Вставляем элемент input в DOM
+      document.body.appendChild(imageInput);
+  }
+
+  let selectedImagesCount = 0;
+  const maxImages = 8;
+
+  function createImageSelector(buttonId, index) {
+      return function() {
+          if (index > 1 && !window[`file_id${index - 1}`]) {
+              alert('Пожалуйста, выберите предыдущую картинку сначала.');
+              return;
+          }
+
+          const chooseImageButton = document.getElementById(buttonId);
+          const imageInput = document.createElement('input');
+
+          imageInput.type = 'file';
+          imageInput.accept = 'image/*';
+          imageInput.style.display = 'none';
+
+          imageInput.click();
+
+          imageInput.addEventListener('change', () => {
+              const file = imageInput.files[0];
+
+              if (!file) return;
+
+              const reader = new FileReader();
+
+              reader.onload = () => {
+                  const imageContainer = document.createElement('div');
+                  imageContainer.style.position = 'relative';
+                  imageContainer.style.width = '100%';
+                  imageContainer.style.height = '100%';
+
+                  const image = document.createElement('img');
+                  window[`img_file${index}`] = image;
+                  window[`file_id${index}`] = reader.result;
+                  image.src = reader.result;
+                  image.style.width = '100%';
+                  image.style.height = '100%';
+                  image.style.objectFit = 'cover';
+
+                  imageContainer.appendChild(image);
+
+                  const overlay = document.createElement('div');
+                  overlay.style.position = 'absolute';
+                  overlay.style.top = '0';
+                  overlay.style.left = '0';
+                  overlay.style.width = '100%';
+                  overlay.style.height = '100%';
+                  overlay.style.backgroundColor = 'rgba(0, 0, 0, 0.5)';
+                  imageContainer.appendChild(overlay);
+
+                  const buttonContainer = chooseImageButton.parentElement;
+                  buttonContainer.innerHTML = '';
+                  buttonContainer.appendChild(imageContainer);
+
+                  // Удаляем иконку удаления со всех картинок
+                  document.querySelectorAll('.delete-icon').forEach(icon => icon.remove());
+
+                  // Добавляем иконку удаления только к текущей картинке
+                  addDeleteIcon(imageContainer, index);
+
+                  selectedImagesCount++;
+              };
+
+              reader.readAsDataURL(file);
+          });
+
+          document.body.appendChild(imageInput);
+      };
+  }
+
+  function addDeleteIcon(container, index) {
+      const deleteIcon = document.createElement('div');
+      deleteIcon.className = 'delete-icon';
+      deleteIcon.innerHTML = '&#128465;'; // Иконка мусорной корзины
+      deleteIcon.style.position = 'absolute';
+      deleteIcon.style.top = '50%';
+      deleteIcon.style.left = '50%';
+      deleteIcon.style.transform = 'translate(-50%, -50%)';
+      deleteIcon.style.backgroundColor = 'rgba(255, 255, 255, 0.7)';
+      deleteIcon.style.borderRadius = '50%';
+      deleteIcon.style.width = '30px';
+      deleteIcon.style.height = '30px';
+      deleteIcon.style.display = 'flex';
+      deleteIcon.style.justifyContent = 'center';
+      deleteIcon.style.alignItems = 'center';
+      deleteIcon.style.cursor = 'pointer';
+      deleteIcon.style.fontSize = '20px';
+      deleteIcon.style.zIndex = '10';
+
+      deleteIcon.addEventListener('click', (e) => {
+          e.stopPropagation();
+          resetImage(container.parentElement, index);
+      });
+
+      container.appendChild(deleteIcon);
+  }
+
+  function resetImage(container, index) {
+      const imageSrc = '/static/images/down_photo.png';
+      const buttonId = `choose-image${selectedImagesCount}`;
+      const onclickFunctionName = `cr_post${selectedImagesCount}`;
+
+      // Формируем строку HTML с обработчиком onclick
+      const buttonHTML = `
+          <button id="${buttonId}" onclick="${onclickFunctionName}()">
+              <img src="${imageSrc}" style="width: 100%; height: 100%; object-fit: cover;" />
+          </button>
+      `;
+
+      // Очистка контейнера и добавление HTML с кнопкой
+      container.innerHTML = buttonHTML;
+
+      delete window[`img_file${index}`];
+      delete window[`file_id${index}`];
+
+      selectedImagesCount--;
+
+      // Удаляем все иконки корзины
+      document.querySelectorAll('.delete-icon').forEach(icon => icon.remove());
+
+
+      if (selectedImagesCount > 0) {
+          const photosItem = document.querySelectorAll('.photos_item');
+          const targetContainer = photosItem[selectedImagesCount-1].querySelector('div');
+          addDeleteIcon(targetContainer, selectedImagesCount);
+      }
+  }
+
+  for (let i = 1; i <= 8; i++) {
+      window[`cr_post${i}`] = createImageSelector(`choose-image${i}`, i);
+  }
+
+</script>
+</body>
+</html>
+
+
+
+

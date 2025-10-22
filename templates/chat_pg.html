@@ -1,0 +1,1357 @@
+{% load static %}
+{% load poll_extras %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %} Онлайн магазин {% endblock title %}</title>
+    <style>
+        body {
+            background-color: aqua;
+            overflow-x: hidden;
+        }
+
+        html, body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .name_block {
+            height: 80px;
+            width: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            background-color: #002F34;
+        }
+
+
+        .site_name {
+            margin-left: 15%;
+            line-height: 55px;
+            color: rgba(14, 237, 245, 0.952);
+            position: absolute;
+            left: 0;    
+            top: 0;
+        }
+
+        .mess_block {
+            margin-left: 50%;
+            text-decoration: none;
+            color: white;
+            margin-top: 30px;
+            position: absolute;
+            left: 0;
+            top: 0;
+
+        }   
+
+        .mess_block img {
+            width: auto;
+            height: 100%;
+            max-height: 30px;
+            vertical-align: middle;
+        }
+
+        .prof_block {
+            margin-left: 65%;
+            text-decoration: none;
+            color: white;
+            margin-top: 30px;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .prof_block img {
+            width: auto;
+            height: 100%;
+            max-height: 30px;
+            vertical-align: middle;
+        }
+
+        .rectangle-button {
+            background-color: white; /* Цвет фона кнопки */
+            color: #002F34; /* Цвет текста кнопки */
+            padding: 15px 20px; /* Внутренние отступы кнопки */
+            border: none; /* Убираем границу кнопки */
+            border-radius: 5px; /* Скругление углов */
+            font-size: 16px; /* Размер текста кнопки */
+            cursor: pointer; /* Изменяем вид курсора при наведении на кнопку */
+            position: absolute;
+            margin-top: 18px;
+            margin-left: 80%;
+            top: 0;
+            left: 0;
+        }
+
+        .balanc_block {
+          background-color: white;
+          width: 100%;
+          height: 200px;
+          margin-top: 80px;
+        }
+
+        .balanc_adt {
+/*          background-color: yellow;*/
+          width: 80%;
+          height: 90%;
+          margin: 0 auto;
+          position: relative;
+          top: 10%;
+        }
+
+        .balanc_adt_button {
+          width: 25%;
+          height: 20%;
+/*          background-color: green;*/
+          position: relative;
+          left: 75%;
+        }
+
+        .get_m_button {
+          height: 100%;
+          width: 70%;
+          cursor: pointer;
+          border-radius: 3px;
+          background-color: white;
+          border: 1px solid #002F34;
+          color: #002F34;
+          position: relative;
+          left: 30%;
+        }
+
+        .get_m_button:hover {
+          border: 3px solid #002F34;
+        }
+
+        .block_adt_links {
+          position: absolute;
+          width: 35%;
+          height: 20%;
+          top: 80%;
+/*          background-color: red;*/
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+        }
+
+        .block_adt_params {
+          position: relative;
+          bottom: 25%;
+        }
+
+
+        .block_chat {
+          width: 80%;
+          height: 500px;
+          background-color: white;
+          position: relative;
+          left: 10%;
+          border-radius: 8px;
+          border: 0.5px solid gray;
+          margin: 0;
+        }
+
+
+        .chat_search_block {
+          width: 30%;
+          height: 10%;
+          border-radius: 8px 0 0 0;
+          border: 1px solid gray;
+          border-top-style: none;
+          border-left-style: none;
+          margin: 0;
+        }
+
+        .chat_search {
+          width: 90%;
+          height: 60%;
+          position: relative;
+          left: 5%;
+          top: 20%;
+          border: 1px solid gray;
+          border-radius: 5px;
+          background-image: url(/static/images/search.png);
+          background-size: 16px 16px;
+          background-repeat: no-repeat;
+          background-position: 35% center;
+          text-align: center;
+          font-size: 16px;
+          outline: none;
+          box-sizing: border-box;
+          transition: background-position 0.4s ease;
+        }
+
+
+        .chat_users_block {
+          width: 30%;
+          height: 90%;
+          border-radius: 0 0 0 8px;
+          border: 1px solid gray;
+          border-top-style: none;
+          border-left-style: none;
+          border-bottom-style: none;
+          overflow-y: auto;
+          overflow-x: hidden;
+        }
+
+
+        .block_text_chat {
+          position: absolute;
+          width: 70%;
+          height: 100%;
+          margin: 0;
+          left: 30%;
+        }
+
+        .users_chatinform {
+          width: 100%;
+          height: 10%;
+          border: 1px solid gray;
+          border-top-style: none;
+          border-left-style: none;
+          border-right-style: none;
+          margin: 0;
+        }
+
+
+        .chat_msg {
+          width: 100%;
+          height: 80%;
+          margin: 0;
+          border: 1px solid gray;
+          border-top-style: none;
+          border-left-style: none;
+          border-right-style: none;
+          overflow-y: auto;
+          overflow-x: hidden;
+        }
+
+        .chat_send_input {
+          width: 90%;
+          height: calc(10% - 1px);
+          margin: 0;
+          outline: none;
+          border: 1px solid gray;
+          border-top-style: none;
+          border-right-style: none;
+          border-radius: 0 0 8px 0;
+          box-sizing: border-box;
+          padding-left: 12px;
+          font-size: 20px;
+          vertical-align: text-top;
+          resize: none;
+        }
+
+        .send_msg_button {
+          width: 10%;
+          height: calc(10% - 1px);
+          position: relative;
+          bottom: 10%;
+          left: 90%;
+          background-color: inherit;
+          border: none;
+          outline: none;
+          cursor: pointer;
+        }
+
+
+        .message_block {
+          position: relative;
+          width: 98%;
+          height: auto;
+          left: 2%;
+          margin-top: 20px;
+/*          background-color: yellow;*/
+          display: flex;
+        }
+
+        .message_avtr {
+          width: 7%;
+          height: 100%;
+/*          background-color: blue;*/
+        }
+
+        .message_txt {
+          width: 93%;
+          height: 100%;
+        }
+
+        .msg_time {
+/*          background-color: red;*/
+          width: 9%;
+          height: 20px;
+          position: absolute;
+          left: 89%;
+          display: flex;
+          align-items: center; /
+        }
+
+        .msg_time img {
+            margin: 0;
+        }
+
+        .msg_time p {
+            margin: 0;
+        }
+
+        .userr_bl {
+          width: 100%;
+          height: 12.5%;
+          margin: 0px;
+        }
+
+        .userr_bl + * {
+          margin-top: 10px;
+        }
+
+        .userr_img_bl {
+          width: 18%;
+          height: 100%;
+          margin: 0;
+        }
+
+        .userr_imgins_bl {
+          width: 84%;
+          height: 84%;
+          position: relative;
+          left: 8%;
+          top: 8%;
+        }
+
+        .user_text_bl {
+          position: relative;
+          width: 65%;
+          height: 100%;
+          left: 18%;   
+          bottom: 100%;   
+        }
+
+        .new_msg {
+          width: 15%;
+          height: 100%;
+          position: relative;
+          left: 85%;
+          bottom: 200%;
+          display: flex;
+          align-items: center;
+        }
+
+        .block_in_user_text_bl {
+          width: 95%;
+          height: 74%;
+          position: relative;
+          top: 17%;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap
+        } 
+
+        .name_user_in_bl {
+          margin: 0px;
+          font-size: 18px;
+        }
+
+        .the_lst_txt {
+          position: relative;
+          margin: 0px;
+          font-size: 14px;
+        }
+
+
+        .header {
+            background-color: #002F34;
+            color: #fff;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            height: 50px;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            margin-right: auto;
+            position: relative;
+            left: 25px; /* чтобы левая часть была выровнена влево */
+        }
+        .message,
+        .profile {
+            margin-right: 50px;
+            font-size: 18px;
+        }
+
+        .profile {
+            cursor: pointer;
+            position: relative;
+        }
+
+        .hidden-content {
+            position: absolute;
+            width: 220px;
+            margin-top: 20px;
+            background-color: white;
+            color: black;
+            border-radius: 5px;
+            transition: max-height 0.3s ease-out; /* Плавная анимация для максимальной высоты */
+            max-height: 0;
+            overflow: hidden;
+            z-index: 5;
+        }
+
+        .create-button {
+            background-color: white;
+            color: #002F34;;
+            border: 4px solid transparent;
+            padding: 10px 20px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            margin-right: 20px;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+
+        .create-button:hover {
+            border-color: white;
+            background-color: #002F34;
+            color: white;
+        }
+
+
+        .container {
+            max-width: 1200px; /* Максимальная ширина контейнера */
+            margin: 0 auto; /* Центрирование контейнера по горизонтали */
+            padding: 20px;
+            box-sizing: border-box; /* Учитываем padding в общей ширине */
+        }
+
+        .main-block {
+            width: 100%; /* Ширина основного блока */
+            margin-top: 100px; /* Центрирование основного блока */
+            background-color: #f0f0f0;
+            padding: 20px;
+            box-sizing: border-box; /* Учитываем padding в общей ширине */
+        }
+
+        .image-grid {
+            display: flex;
+            flex-wrap: wrap; /* Разрешаем перенос элементов на новую строку */
+            gap: 20px; /* Пространство между картинками */
+        }
+
+        .image-item {
+            flex: 0 0 calc(25% - 20px); /* Ширина каждого элемента - 25% с учетом промежутков */
+            text-align: center; /* Выравнивание текста по центру */
+            margin-bottom: 20px; /* Отступ снизу между элементами */
+            box-sizing: border-box; /* Учитываем padding в общей ширине */
+        }
+
+        .image-item img {
+            border-radius: 40%; /* Делаем изображение круглым */
+        }
+
+        .image-item p {
+            margin: 10px 0 0; /* Отступ сверху для текста */
+        }
+
+        .profile-block2 {
+            width: 220px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            font-family: Arial, sans-serif;
+        }
+
+        .header2 {
+            font-size: 18px;
+            font-weight: bold;
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        .content2 {
+            font-size: 16px;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        ul li {
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+
+        .line2 {
+            border: none;
+            border-top: 1px solid #ccc;
+            margin: 10px 0;
+        }
+
+        .balance2 {
+            margin-top: 10px;
+            color: #555;
+        }
+
+        .logout2 {
+            margin-top: 5px;
+            color: #555;
+            cursor: pointer;
+        }
+
+        .logout:hover,
+        ul li:hover {
+            background-color: #e0f7d4; /* светло-зеленый цвет */
+        }
+
+        #centeredBlock {
+          display: none;
+          width: 300px;
+          height: 400px;
+          border-radius: 5px;
+          background-color: white;
+          position: fixed;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          z-index: 10;
+        }
+
+        #overway {
+          display: none;
+          width: 100%;
+          height: 100%;
+          position: fixed;
+          bottom: 0.00001%;
+          background-color: rgba(0, 0, 0, 0.9);
+          z-index: 5;
+        }
+
+        #pay_bill {
+          width: 100%;
+          height: 12%;
+          position: relative;
+          top: 3%;
+        }
+
+        #card-element {
+          display: block;
+          margin: 10px 8px; /* Добавьте отступы по вашему усмотрению */
+          padding: 10px;
+          border: 1px solid #ccc;
+          border-radius: 5px;
+          font-size: 16px;
+          color: #555;
+          background-color: #fff;
+        }
+
+        .close_bill {
+          width: 8%;
+          height: 20px;
+          position: relative;
+/*          background-color: red;*/
+          left: 92%;
+          top: 4px;
+        }
+
+        .bill_prc {
+          width: 96%;
+          height: 10%;
+/*          background-color: yellow;*/
+          position: relative;
+          left: 2%;
+        }
+
+        .inp_price {
+          width: 96%;
+          height: 100%;
+          padding-left: 8px;
+          outline: none;
+          border-radius: 5px;
+          border: 1px solid #ccc;
+          font-size: 16px;
+          color: #555;
+        }
+
+        .submit-button {
+          width: 70%;
+          height: 10%;
+          position: relative;
+          left: 15%;
+          background-color: #32e205;
+          cursor: pointer;
+          color: white;
+          border-radius: 5px;
+          font-size: 16px;
+          border: none;
+          top: 10px;
+        }
+
+        .submit-button:hover {
+          background-color: #62e641;
+        }
+
+        .chat-container-chat {
+            font-family: Arial, sans-serif;
+            display: flex;
+            height: 100vh;
+            background-color: #e5ddd5;
+        }
+        .sidebar-chat {
+            width: 30%;
+            background-color: #ffffff;
+            border-right: 1px solid #ccc;
+            display: flex;
+            flex-direction: column;
+        }
+        .sidebar-chat h2 {
+            text-align: center;
+            padding: 20px;
+            margin: 0;
+            background-color: #f4f4f4;
+            border-bottom: 1px solid #ccc;
+        }
+        .chat-list-chat {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            overflow-y: auto;
+        }
+        .chat-list-item-chat {
+            display: flex;
+            flex-direction: column;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+        }
+        .chat-list-item-chat:hover {
+            background-color: #f9f9f9;
+        }
+        .chat-list-header-chat {
+            display: flex;
+            align-items: center;
+        }
+        .avatar-chat {
+            width: 40px;
+            height: 40px;
+            flex-shrink: 0;
+            background-color: #007bff;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+        .name-chat {
+            font-weight: bold;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .time-chat {
+            margin-left: auto;
+            font-size: 0.8em;
+            color: #888;
+        }
+        .last-message-chat {
+            margin-top: 5px;
+            font-size: 0.9em;
+            color: #555;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .chat-window-chat {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background-color: #ffffff;
+        }
+        .chat-header-chat {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background-color: #f4f4f4;
+            border-bottom: 1px solid #ccc;
+        }
+        .chat-messages-chat {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background-color: #e5ddd5;
+        }
+        .message-chat {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 20px;
+        }
+        .message-header-chat {
+            display: flex;
+            align-items: center;
+        }
+        .name-time-chat {
+            display: flex;
+            align-items: center;
+        }
+        .message-content-chat {
+            max-width: 70%;
+            padding: 10px;
+            border-radius: 10px;
+            margin-top: 5px;
+            position: relative;
+            padding-bottom: 20px;
+            min-width: 120px;
+        }
+        .message-chat.sent-chat .message-content-chat {
+            background-color: #dcf8c6;
+            color: black;
+            margin-left: auto;
+            width: fit-content;
+        }
+        .message-chat.sent-chat .message-header-chat {
+            justify-content: flex-end;
+        }
+        .message-chat.sent-chat .avatar-chat {
+            order: 2;
+            margin-left: 10px;
+            margin-right: 0;
+        }
+        .message-chat.sent-chat .name-time-chat {
+            order: 1;
+            justify-content: flex-end;
+        }
+        .message-chat.received-chat .message-content-chat {
+            background-color: #ffffff;
+            color: black;
+            width: fit-content;
+        }
+        .chat-input-chat {
+            display: flex;
+            padding: 15px;
+            border-top: 1px solid #ccc;
+            background-color: #f4f4f4;
+        }
+        .chat-textarea-chat {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            resize: none;
+            overflow-y: auto;
+            max-height: 250px;
+            outline: none;
+        }
+        
+        .send-button-chat {
+            margin-left: 10px;
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .time-check-chat {
+            position: absolute;
+            bottom: 5px;
+            right: 10px;
+            display: flex;
+            align-items: center;
+        }
+        .checkmark-chat {
+            margin-left: 5px;
+            display: flex;
+            align-items: center;
+        }
+
+        .checkmark-chat img {
+            width: 16px; /* или другой подходящий размер */
+            height: auto;
+            opacity: 0.6; /* Делаем иконку немного прозрачной */
+        }
+
+        .chat-list-item-chat {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-list-header-chat {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-list-footer-chat {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .last-message-chat {
+            flex-grow: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .unread-count-chat {
+            background-color: #e0e0e0;
+            color: #333;
+            border-radius: 50%;
+            min-width: 30px;
+            height: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 12px;
+            margin-left: 8px;
+        }
+
+        @media screen and (max-width: 1000px) {
+            .message,
+            .profile {
+                font-size: 17px;
+                margin-right: 15px;
+            }
+
+            .create-button {
+                font-size: 15px;
+            }
+        }
+
+        header {
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            height: 50px;
+            background-color: #002F34;
+            color: #fff;
+        }
+
+        .exit {
+            font-size: 18px;
+        }
+
+        .menu-icon {
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .site-name {
+            font-weight: bold;
+            font-size: 24px;
+        }
+
+        .side-menu {
+            display: none;
+            position: fixed;
+            left: -50%;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            background-color: white;
+            transition: 0.3s;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.2);
+            z-index: 5;
+        }
+
+        .side-menu.open {
+            left: 0;
+        }
+
+        .menu-header {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            background-color: #f0f0f0;
+        }
+
+        .close-icon {
+            font-size: 24px;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        .menu-site-name {
+            font-weight: bold;
+        }
+
+        .side-menu ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .side-menu li {
+            padding: 10px 20px;
+        }
+
+        @media screen and (max-width: 670px) {
+            html, body {
+                overflow-x: hidden;
+                width: 100%;
+                position: relative;
+            }
+
+            header {
+                display: flex;
+            }
+
+            .side-menu {
+                display: block;
+            }
+
+            .header {
+                display: none;
+            }
+        }
+
+        @media screen and (max-width: 768px) {
+          .chat-container-chat {
+            flex-direction: column;
+          }
+
+          .sidebar-chat {
+            width: 100%;
+            display: none;
+          }
+
+          .chat-window-chat {
+            width: 100%;
+          }
+
+          .show-sidebar .sidebar-chat {
+            display: block;
+          }
+
+          .show-sidebar .chat-window-chat {
+            display: none;
+          }
+        }
+    </style>
+</head>
+<body>
+  <div>
+    <div class="header">
+      <div class="logo">
+        <a href="{% url 'main_pg' %}" style="all: unset; cursor: pointer;">TSHOP</a>
+      </div>
+      <div class="message"><a href="{% url 'main_chat_user' %}" style="all: unset; cursor: pointer;">Сообщения</a></div>
+      <div class="profile" id="profileLink">
+          <a href="{% url 'get_post_el' %}" style="all: unset;">Ваш профиль</a>
+          <div class="hidden-content">
+              <div class="profile-block2">
+                  <div class="header2"><a href="{% url 'get_post_el' %}" style="all: unset;">Ваш профиль</a></div>
+                  <div class="content2">
+                      <ul>
+                          <li><a href="{% url 'gener_products' %}" style="all: unset;">Объявления</a></li>
+                          <li><a href="{% url 'main_chat_user' %}" style="all: unset;">Сообщения</a></li>
+                          <li><a href="{% url 'buy_the_post2' %}" style="all: unset;">Платежи</a></li>
+                          <li><button style="all: unset;" onclick="crt_pay_block()">Пополнить баланс</button></li>
+                      </ul>
+                      <hr class="line2">
+                      <div class="balance2">Баланс: {{ request.user|return_bill_quantity }}$</div>
+                      <div class="logout2">
+                        <form method="POST" action="{% url 'log_out' %}">
+                          {% csrf_token %}
+                          <button style="all: unset;">Выход</button>
+                        </form>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+      <form method="POST" action="{% url 'cr_post' %}" style="display: inline; margin: 0;">
+          {% csrf_token %}
+          <button class="create-button">Создать объявление</button>
+      </form>
+    </div>
+
+    <header>
+      <div class="menu-icon">&#9776;</div>
+      <div class="site-name">
+        <a href="{% url 'main_pg' %}" style="all: unset; cursor: pointer;">TSHOP</a>
+      </div>
+      <div class="exit">
+        <form method="POST" action="{% url 'log_out' %}">
+          {% csrf_token %}
+          <button style="all: unset; cursor: pointer;">Выход</button>
+        </form>
+      </div>
+    </header>
+
+    <nav id="sideMenu" class="side-menu">
+      <div class="menu-header">
+          <span class="close-icon">&times;</span>
+          <span class="menu-site-name">
+            <a href="{% url 'main_pg' %}" style="all: unset; cursor: pointer;">TSHOP</a>
+          </span>
+      </div>
+      <ul>
+          <li><a href="{% url 'get_post_el' %}" style="all: unset;">Мой профиль</a></li>
+          <li><a href="{% url 'main_chat_user' %}" style="all: unset;">Сообщения</a></li>
+          <li><a href="{% url 'gener_products' %}" style="all: unset;">Объявления</a></li>
+          <li><a href="{% url 'buy_the_post2' %}" style="all: unset;">Платежи</a></li>
+          <li><button style="all: unset;" onclick="crt_pay_block()">Пополнить баланс</button></li>
+      </ul>
+      <hr>
+      <ul>
+          <li>Баланс: {{ request.user|return_bill_quantity }}$</li>
+          <li>
+            <form method="POST" action="{% url 'log_out' %}">
+              {% csrf_token %}
+              <button style="all: unset;">Выход</button>
+            </form>
+          </li>
+      </ul>
+    </nav>
+
+
+    <h2 style="text-align: center;">Сообщения</h2>
+
+    <div class="chat-container-chat">
+      <input type="hidden" value="{{ request.user|return_name }}" id="request_user">
+      <div class="sidebar-chat">
+          <h2>Чаты</h2>
+          {% for item_nm in all_chats_num %}
+            <a href="{% url 'users_chat' chat_page=item_nm %}" style="all: unset;">
+              <ul class="chat-list-chat" id="chat_users_block">
+                  <li class="chat-list-item-chat">
+                      {% if item_nm|return_data_us1|return_str_text == request.user|return_str_text %}
+                        <div class="chat-list-header-chat">
+                            <div class="avatar-chat">М</div>
+                            <div class="name-chat">{{ item_nm|return_data_us2|return_name }}</div>
+                            <div class="time-chat">{{ item_nm|return_time_txt }}</div>
+                        </div>
+                        <div class="chat-list-footer-chat">
+                          <div class="last-message-chat" id="{{ item_nm }}">Вы: {{ item_nm|return_data_txt }}</div>
+                        </div>
+                      {% else %}
+                        <div class="chat-list-header-chat">
+                          <div class="avatar-chat">М</div>
+                          <div class="name-chat">{{ item_nm|return_data_us1|return_name }}</div>
+                          <div class="time-chat">{{ item_nm|return_time_txt }}</div>
+                        </div>
+                        <div class="chat-list-footer-chat">
+                          <div class="last-message-chat" id="{{ item_nm }}">Вы: {{ item_nm|return_data_txt }}</div>
+                          {% if item_nm|return_new_msg:request.user %}
+                            <div class="unread-count-chat">{{ item_nm|return_new_msg:request.user }}</div>
+                          {% endif %} <!-- Новый элемент для отображения количества непрочитанных сообщений -->
+                        </div>
+                      {% endif %}
+                  </li>
+              </ul>
+            </a>
+          {% endfor %}
+      </div>
+      <div class="chat-window-chat">
+        {% if cr_user_nm %}
+          <div class="chat-header-chat">
+              <div class="avatar-chat">М</div>
+              <div class="name-chat">{{ cr_user_nm|return_name }}</div>
+
+              <form id="msg_form2" style="display: inline; margin: 0;">
+                {% if chat_user1 %}
+                  {% if chat_user1|return_item:0|return_item:0|return_str_text == request.user|return_str_text  %}
+                    <input id="user_chat1_name" value="{{ chat_user1|return_item:0|return_item:0 }}" style="display: none;">
+                    <input id="user_chat_name" value="{{ chat_user2|return_item:0|return_item:0 }}" style="display: none;">
+                  {% else %}
+                    <input id="user_chat1_name" value="{{ chat_user2|return_item:0|return_item:0 }}" style="display: none;">
+                    <input id="user_chat_name" value="{{ chat_user1|return_item:0|return_item:0 }}" style="display: none;">
+                  {% endif %}
+  
+                  <input id="chat_page" value="{{ chat_page }}" style="display: none;">
+                {% else %}
+                  <input id="user_chat1_name" value="{{ request.user }}" style="display: none;">
+                  <input id="user_chat_name" value="{{ cr_user_nm }}" style="display: none;">
+                  <input id="chat_page" value="{{ chat_page }}" style="display: none;">
+                {% endif %}
+              </form>
+          </div>
+          <div class="chat-messages-chat" id="chat_msg">
+            {% if chat_user1 %}
+              {% for item in texts_len %}
+                {% if msg_timee|return_item:item|return_item:0|check_time %}
+                  <div style="height: auto; width: 100%; border-bottom: 1px solid black;">
+                    <p style="font-size: 10; text-align: center;">{{ msg_timee|return_item:item|return_item:0 }}</p>
+                  </div>
+                {% endif %}
+
+                {% if chat_user1|return_item:item|return_item:0|return_compare:request.user %}      
+                  <div class="message-chat sent-chat">
+                    <div class="message-content-chat">
+                      {{ chat_text|return_item:item|return_item:0 }}
+                      <div class="time-check-chat">
+                        <div class="time-chat">{{ msg_time|return_item:item|return_item:0|return_scnd_prt }}</div>
+                        {% if request.user|return_compare:user1_readn1 %}
+                          {% if texts_len2|return_decr_nums:item|return_compare_nums:user1readn %}
+                            <div class="checkmark-chat">
+                              <img src="/static/images/read.png" height="100%">
+                            </div>
+                          {% else %}
+                            <div class="checkmark-chat">
+                              <img src="/static/images/no_read.png" height="100%">
+                            </div>
+                          {% endif %}
+                        {% else %}
+                          {% if texts_len2|return_decr_nums:item|return_compare_nums:user2readn %}
+                            <div class="checkmark-chat">
+                              <img src="/static/images/read.png" height="100%">
+                            </div>
+                          {% else %}
+                            <div class="checkmark-chat">
+                              <img src="/static/images/no_read.png" height="100%">
+                            </div>
+                          {% endif %}
+                        {% endif %}
+                      </div>
+                    </div>
+                  </div>
+                {% else %}
+                  <div class="message-chat received-chat">
+                      <div class="message-content-chat">
+                        {{ chat_text|return_item:item|return_item:0 }}
+                          <div class="time-check-chat">
+                              <div class="time-chat">{{ msg_time|return_item:item|return_item:0|return_scnd_prt }}</div>
+                          </div>
+                      </div>
+                  </div>
+                {% endif %}
+              {% endfor %}
+            {% endif %}
+          </div>
+          <div class="chat-input-chat">
+            <form id="msg_form" style="display: flex; margin: 0; width: 100%;">
+              <textarea id="chat_send_input" class="chat-textarea-chat" placeholder="Введите сообщение..."></textarea>
+              <button class="send-button-chat" id="send_msg_button">Отправить</button>
+            </form>
+          </div>
+        {% else %}
+          <div class="chat-header-chat">
+            <div class="avatar-chat">М</div>
+            {% if chat_user1|return_item:0|return_item:0|return_str_text == request.user|return_str_text  %}
+              <div class="name-chat">{{ chat_user2|return_item:0|return_item:0|return_name }}</div>
+            {% else %}
+              <div class="name-chat">{{ chat_user1|return_item:0|return_item:0|return_name }}</div>
+            {% endif %}
+
+            <form id="msg_form2" style="display: inline; margin: 0;">
+              {% if chat_user1|return_item:0|return_item:0|return_str_text == request.user|return_str_text  %}
+                <input id="user_chat1_name" value="{{ chat_user1|return_item:0|return_item:0 }}" style="display: none;">
+                <input id="user_chat_name" value="{{ chat_user2|return_item:0|return_item:0 }}" style="display: none;">
+              {% else %}
+                <input id="user_chat1_name" value="{{ chat_user2|return_item:0|return_item:0 }}" style="display: none;">
+                <input id="user_chat_name" value="{{ chat_user1|return_item:0|return_item:0 }}" style="display: none;">
+              {% endif %}
+              <input id="chat_page" value="{{ chat_page }}" style="display: none;">
+            </form>
+          </div>
+          <div class="chat-messages-chat" id="chat_msg">
+            {% if chat_user1 %}
+              {% for item in texts_len %}
+                {% if msg_timee|return_item:item|return_item:0|check_time %}
+                  <div style="height: auto; width: 100%; border-bottom: 1px solid black;">
+                    <p style="font-size: 10; text-align: center;">{{ msg_timee|return_item:item|return_item:0 }}</p>
+                  </div>
+                {% endif %}
+
+                {% if chat_user1|return_item:item|return_item:0|return_compare:request.user %}      
+                  <div class="message-chat sent-chat">
+                    <div class="message-content-chat">
+                      {{ chat_text|return_item:item|return_item:0 }}
+                      <div class="time-check-chat">
+                        <div class="time-chat">{{ msg_time|return_item:item|return_item:0|return_scnd_prt }}</div>
+                        {% if request.user|return_compare:user1_readn1 %}
+                          {% if texts_len2|return_decr_nums:item|return_compare_nums:user1readn %}
+                            <div class="checkmark-chat">
+                              <img src="/static/images/read.png" height="100%">
+                            </div>
+                          {% else %}
+                            <div class="checkmark-chat">
+                              <img src="/static/images/no_read.png" height="100%">
+                            </div>
+                          {% endif %}
+                        {% else %}
+                          {% if texts_len2|return_decr_nums:item|return_compare_nums:user2readn %}
+                            <div class="checkmark-chat">
+                              <img src="/static/images/read.png" height="100%">
+                            </div>
+                          {% else %}
+                            <div class="checkmark-chat">
+                              <img src="/static/images/no_read.png" height="100%">
+                            </div>
+                          {% endif %}
+                        {% endif %}
+                      </div>
+                    </div>
+                  </div>
+                {% else %}
+                  <div class="message-chat received-chat">
+                      <div class="message-content-chat">
+                        {{ chat_text|return_item:item|return_item:0 }}
+                        <div class="time-check-chat">
+                            <div class="time-chat">{{ msg_time|return_item:item|return_item:0|return_scnd_prt }}</div>
+                        </div>
+                      </div>
+                  </div>
+                {% endif %}
+              {% endfor %}
+              <input type="hidden" style="display: none;" id="last_txt_time" value="{{ msg_time|return_item:-1|return_item:0|return_frst_prt }}">
+            {% endif %}
+          </div>
+          <div class="chat-input-chat">
+            <form id="msg_form" style="display: flex; margin: 0; width: 100%;">
+              <textarea id="chat_send_input" class="chat-textarea-chat" placeholder="Введите сообщение..."></textarea>
+              <button class="send-button-chat" id="send_msg_button">Отправить</button>
+            </form>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div id="centeredBlock">
+      <div class="close_bill">
+          <button id="close_bt" onclick="close_bill()" style="background-color: inherit; outline: none; border: none; cursor: pointer;">
+            <img src="/static/images/ctg_cls.jpg" width="100%">
+          </button>
+      </div>
+
+      <div id="pay_bill">
+        <h2 style="text-align: center;"><font face="Arial">Пополнение баланса</font></h2>
+      </div>
+
+      <form id="payment-form" method="POST" action="{% url 'create_checkout' %}" style="display: inline; margin: 0;">
+        {% csrf_token %}
+        <p style="margin-left: 8px;">Введите цену</p>
+        <div class="bill_prc">
+          <!-- <p>Введите цену</p> -->
+          <input id="inp_price" class="inp_price" name="inp_price" placeholder="Введите цену $" style="text-indent: 0;">
+        </div>
+        <p style="margin-left: 8px; color: red;" id="errorText"></p>
+
+        <div class="form-group">
+          <label for="card-element">
+            <p style="margin-left: 8px;">Введите данные вашей карты:</p>
+          </label>
+          <div id="card-element">
+            <!-- Вставь сюда элемент для ввода данных карты -->
+          </div>
+          <div id="card-errors" role="alert" style="margin-left: 8px; color: red;"></div>
+        </div>
+
+        <button id="submit-button" class="submit-button">Оплатить</button>
+     </form>
+    </div>
+  </div>  
+
+  <div id="overway"></div>
+
+
+<script src="https://js.stripe.com/v3/"></script>
+<script src="{% static 'js/pay_anim.js' %}"></script>
+<script>
+  const textarea = document.querySelector('.chat-textarea-chat');
+  textarea.addEventListener('input', function() {
+      this.style.height = 'auto';
+      this.style.height = (this.scrollHeight > 250 ? 250 : this.scrollHeight) + 'px';
+      this.style.overflowY = this.scrollHeight > 250 ? 'scroll' : 'hidden';
+  });
+</script>
+<script>
+  document.getElementById("submit-button").addEventListener("click", function(event) {
+    var input = document.getElementById("inp_price").value;
+    var errorText = document.getElementById("errorText");
+
+    // Проверяем, было ли что-то введено
+    if (input.trim() === "") {
+        errorText.innerText = "Вы не ввели цену для пополнения!";
+        event.preventDefault(); // Останавливаем отправку формы
+        return;
+    }
+
+    // Проверяем, является ли введенное значение числом
+    if (isNaN(input)) {
+        errorText.innerText = "Пожалуйста, введитие корректную цену!";
+        event.preventDefault(); // Останавливаем отправку формы
+        return;
+    }
+
+    if (!Number.isInteger(Number(input)) || Number(input) <= 0) {
+        errorText.innerText = "Ошибка: Введенное значение должно быть целым положительным числом.";
+        event.preventDefault(); // Останавливаем отправку формы
+        return;
+    }
+
+    if (/^\+|\-/.test(input)) {
+      errorText.innerText = "Пожалуйста, введитие корректную цену!";
+      event.preventDefault(); // Останавливаем отправку формы
+      return;
+    }
+
+    // Если ввод корректен, форма будет отправлена
+  });
+</script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const container = document.getElementById('profileLink');
+        const hiddenContent = document.querySelector('.hidden-content');
+
+        container.addEventListener('mouseover', function() {
+            // hiddenContent.style.display = 'block'; // Показываем блок
+            const height = hiddenContent.scrollHeight + 'px'; // Вычисляем высоту блока
+            hiddenContent.style.maxHeight = height; // Устанавливаем максимальную высоту для плавного раскрытия
+        });
+
+        container.addEventListener('mouseleave', function() {
+            hiddenContent.style.maxHeight = '0'; // Сразу скрываем блок
+        });
+    });
+</script>
+<script>
+
+  window.scrollTo(0, document.body.scrollHeight);  
+
+  window.onload = function() {
+    var element = document.getElementById("chat_msg");
+    if (element) {
+      element.scrollTop = element.scrollHeight; // Прокручивает элемент до его высоты
+    }
+  };
+
+</script>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+      const menuIcon = document.querySelector('.menu-icon');
+      const closeIcon = document.querySelector('.close-icon');
+      const sideMenu = document.getElementById('sideMenu');
+
+      menuIcon.addEventListener('click', function() {
+          sideMenu.classList.add('open');
+      });
+
+      closeIcon.addEventListener('click', function() {
+          sideMenu.classList.remove('open');
+      });
+
+      document.addEventListener('click', function(event) {
+      // Проверяем, был ли клик вне меню и не по иконке меню
+          if (!sideMenu.contains(event.target) && !menuIcon.contains(event.target)) {
+              sideMenu.classList.remove('open');
+          }
+      });
+  });
+</script>
+<script src="{% static 'js/websock.js' %}"></script>
+
+</body>
+</html>

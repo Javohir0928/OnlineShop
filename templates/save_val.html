@@ -1,0 +1,1283 @@
+{% load static %}
+{% load poll_extras %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <title>{% block title %} Онлайн магазин {% endblock title %}</title>
+    <style>
+        body {
+            background-color: aqua;
+            overflow-x: hidden;
+        }
+
+        html, body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .name_block {
+            height: 80px;
+            width: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            background-color: #002F34;
+        }
+
+
+        .site_name {
+            margin-left: 15%;
+            line-height: 55px;
+            color: rgba(14, 237, 245, 0.952);
+            position: absolute;
+            left: 0;    
+            top: 0;
+        }
+
+        .mess_block {
+            margin-left: 50%;
+            text-decoration: none;
+            color: white;
+            margin-top: 30px;
+            position: absolute;
+            left: 0;
+            top: 0;
+
+        }   
+
+        .mess_block img {
+            width: auto;
+            height: 100%;
+            max-height: 30px;
+            vertical-align: middle;
+        }
+
+        .prof_block {
+            margin-left: 65%;
+            text-decoration: none;
+            color: white;
+            margin-top: 30px;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .prof_block img {
+            width: auto;
+            height: 100%;
+            max-height: 30px;
+            vertical-align: middle;
+        }
+
+        .rectangle-button {
+            background-color: white; /* Цвет фона кнопки */
+            color: #002F34; /* Цвет текста кнопки */
+            padding: 15px 20px; /* Внутренние отступы кнопки */
+            border: none; /* Убираем границу кнопки */
+            border-radius: 5px; /* Скругление углов */
+            font-size: 16px; /* Размер текста кнопки */
+            cursor: pointer; /* Изменяем вид курсора при наведении на кнопку */
+            position: absolute;
+            margin-top: 18px;
+            margin-left: 80%;
+            top: 0;
+            left: 0;
+        }
+
+        .balanc_block {
+          background-color: white;
+          width: 100%;
+          height: 200px;
+          margin-top: 150px;
+        }
+
+        .balanc_adt {
+/*          background-color: yellow;*/
+          width: 80%;
+          height: 90%;
+          margin: 0 auto;
+          position: relative;
+          top: 10%;
+        }
+
+        .balanc_adt_button {
+          width: 25%;
+          height: 20%;
+/*          background-color: green;*/
+          position: relative;
+          left: 75%;
+        }
+
+        .get_m_button {
+          height: 100%;
+          width: 70%;
+          cursor: pointer;
+          border-radius: 3px;
+          background-color: white;
+          border: 1px solid #002F34;
+          color: #002F34;
+          position: relative;
+          left: 30%;
+        }
+
+        .get_m_button:hover {
+          border: 3px solid #002F34;
+        }
+
+        .block_adt_links {
+          position: absolute;
+          width: 35%;
+          height: 20%;
+          top: 80%;
+/*          background-color: red;*/
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+        }
+
+        .block_adt_params {
+          position: relative;
+          bottom: 25%;
+        }
+
+
+        .search_adt_block {
+          width: 80%;
+          height: 50px;
+          margin: 0 auto;
+          margin-top: 50px;
+/*          background-color: red;*/
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          grid-column-gap: 15px;
+        }
+
+        .search_adt_butt {
+          border: none;
+          border-radius: 5px;
+          background-color: white;
+          font-size: 16px;
+          text-align: left;
+        }
+
+        .input_in_searchadt {
+          width: 100%;
+          height: 100%;
+          outline: none;
+          border: none;
+          border-radius: 5px;
+          background-color: white;
+          text-align: center;
+          font-size: 16px;
+        }
+
+        .block_where_img-adt {
+/*          background-color: yellow;*/
+          width: 15%;
+          height: 100%;
+          position: relative;
+          left: 85%;
+          bottom: 50px;
+        }
+
+        .line_adt_pg {
+          width: 100%;
+          height: 1px;
+          margin-top: 50px;
+          background-color: #938C8A;
+        }
+
+        :root {
+          --product_block_len: {{ product_block_len  }};
+          --product_block_rows: {{ product_block_rows }};
+        }
+
+        .block_with_user_products {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: flex-start;
+          gap: 20px;
+          padding: 20px;
+          width: 80%;
+          margin: 0 auto;
+/*          background-color: red;*/
+        }
+
+        .products_cut_block {
+          background-color: white;
+          border-radius: 4px;
+        }
+
+        .product_cut_des {
+/*          background-color: yellow;*/
+          position: relative;
+          width: 92%;
+          height: 100px;
+          left: 3%;
+        }
+
+        .product_cut_inf {
+          margin-top: 60px;
+          position: absolute;
+          top: 0; 
+          width: 100%;
+          height: 40px;
+          display: flex;
+          align-items: center;
+        }
+
+        #centeredBlock {
+          display: none;
+          width: 300px;
+          height: 400px;
+          border-radius: 5px;
+          background-color: white;
+          position: fixed;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          z-index: 12;
+        }
+
+        #overway {
+          display: none;
+          width: 100%;
+          height: 100%;
+          position: fixed;
+          bottom: 0.00001%;
+          background-color: rgba(0, 0, 0, 0.9);
+          z-index: 10;
+        }
+
+        #pay_bill {
+          width: 100%;
+          height: 12%;
+          position: relative;
+          top: 3%;
+        }
+
+        #card-element {
+          display: block;
+          margin: 10px 8px; /* Добавьте отступы по вашему усмотрению */
+          padding: 10px;
+          border: 1px solid #ccc;
+          border-radius: 5px;
+          font-size: 16px;
+          color: #555;
+          background-color: #fff;
+        }
+
+        .close_bill {
+          width: 8%;
+          height: 20px;
+          position: relative;
+/*          background-color: red;*/
+          left: 92%;
+          top: 4px;
+        }
+
+        .bill_prc {
+          width: 96%;
+          height: 10%;
+/*          background-color: yellow;*/
+          position: relative;
+          left: 2%;
+        }
+
+        .inp_price {
+          width: 96%;
+          height: 100%;
+          padding-left: 8px;
+          outline: none;
+          border-radius: 5px;
+          border: 1px solid #ccc;
+          font-size: 16px;
+          color: #555;
+        }
+
+        .submit-button {
+          width: 70%;
+          height: 10%;
+          position: relative;
+          left: 15%;
+          background-color: #32e205;
+          cursor: pointer;
+          color: white;
+          border-radius: 5px;
+          font-size: 16px;
+          border: none;
+          top: 10px;
+        }
+
+        .submit-button:hover {
+          background-color: #62e641;
+        }
+
+
+        .header {
+            background-color: #002F34;
+            color: #fff;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            height: 50px;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            margin-right: auto;
+            position: relative;
+            left: 25px; /* чтобы левая часть была выровнена влево */
+        }
+        .message,
+        .profile {
+            margin-right: 50px;
+            font-size: 18px;
+        }
+
+        .profile {
+            cursor: pointer;
+            position: relative;
+        }
+
+        .hidden-content {
+            position: absolute;
+            width: 220px;
+            margin-top: 20px;
+            background-color: white;
+            color: black;
+            border-radius: 5px;
+            transition: max-height 0.3s ease-out; /* Плавная анимация для максимальной высоты */
+            max-height: 0;
+            z-index: 10;
+            overflow: hidden;
+        }
+
+        .create-button {
+            background-color: white;
+            color: #002F34;;
+            border: 4px solid transparent;
+            padding: 10px 20px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            margin-right: 20px;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+
+        .create-button:hover {
+            border-color: white;
+            background-color: #002F34;
+            color: white;
+        }
+
+
+        .container {
+            max-width: 1200px; /* Максимальная ширина контейнера */
+            margin: 0 auto; /* Центрирование контейнера по горизонтали */
+            padding: 20px;
+            box-sizing: border-box; /* Учитываем padding в общей ширине */
+        }
+
+        .main-block {
+            width: 100%; /* Ширина основного блока */
+            margin-top: 100px; /* Центрирование основного блока */
+            background-color: #f0f0f0;
+            padding: 20px;
+            box-sizing: border-box; /* Учитываем padding в общей ширине */
+        }
+
+        .image-grid {
+            display: flex;
+            flex-wrap: wrap; /* Разрешаем перенос элементов на новую строку */
+            gap: 20px; /* Пространство между картинками */
+        }
+
+        .image-item {
+            flex: 0 0 calc(25% - 20px); /* Ширина каждого элемента - 25% с учетом промежутков */
+            text-align: center; /* Выравнивание текста по центру */
+            margin-bottom: 20px; /* Отступ снизу между элементами */
+            box-sizing: border-box; /* Учитываем padding в общей ширине */
+        }
+
+        .image-item img {
+            border-radius: 40%; /* Делаем изображение круглым */
+        }
+
+        .image-item p {
+            margin: 10px 0 0; /* Отступ сверху для текста */
+        }
+
+        .profile-block2 {
+            width: 220px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            font-family: Arial, sans-serif;
+        }
+
+        .header2 {
+            font-size: 18px;
+            font-weight: bold;
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        .content2 {
+            font-size: 16px;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        ul li {
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+
+        .line2 {
+            border: none;
+            border-top: 1px solid #ccc;
+            margin: 10px 0;
+        }
+
+        .balance2 {
+            margin-top: 10px;
+            color: #555;
+        }
+
+        .logout2 {
+            margin-top: 5px;
+            color: #555;
+            cursor: pointer;
+        }
+
+        .logout:hover,
+        ul li:hover {
+            background-color: #e0f7d4; /* светло-зеленый цвет */
+        }
+
+
+        .ad-item {
+            background-color: #f0f0f0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            width: calc(33.33% - 20px);
+            min-width: 250px;
+            box-sizing: border-box;
+        }
+        .ad-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 3px;
+            margin-bottom: 10px;
+        }
+        .ad-title {
+            font-size: 1em;
+            margin-bottom: 5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis; 
+        }
+        .ad-price {
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+        .ad-time, .ad-city {
+            font-size: 0.9em;
+            color: #666;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis; 
+        }
+        .ad-time {
+            margin-bottom: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .ad-item {
+                width: calc(50% - 20px);
+            }
+        }
+        @media (max-width: 480px) {
+            .ad-item {
+                width: 100%;
+            }
+            .ad-image {
+                height: 150px;
+            }
+        }
+        @media (max-width: 320px) {
+            .ads-container {
+                padding: 10px;
+            }
+            .ad-item {
+                min-width: auto;
+            }
+        }
+
+        @media (max-width: 1005px) {
+          .block_with_user_products {
+            width: 100%;
+          }  
+        }
+
+        .filter-container {
+          display: flex;
+          justify-content: flex-start;
+          align-items: center;
+          width: 80%;
+          margin: 0 auto;
+          padding: 15px;
+          border-radius: 10px;
+/*          box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);*/
+        }
+
+        .search-container, .dropdown {
+          width: 280px;
+          margin: 0 10px;
+        }
+
+        .search-container {
+          position: relative;
+          display: inline-block;
+        }
+
+        .search-icon {
+          position: absolute;
+          left: 15px;
+          top: 50%;
+          transform: translateY(-50%);
+          color: #4a4a4a;
+        }
+
+        #search-input {
+          width: 100%;
+          padding: 12px 15px 12px 40px;
+          border: 1px solid #ddd;
+          border-radius: 25px;
+          font-size: 16px;
+          transition: all 0.3s ease;
+          box-sizing: border-box;
+        }
+
+        #search-input:focus {
+          outline: none;
+          box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+        }
+
+        .dropdown {
+          position: relative;
+          display: inline-block;
+          cursor: pointer;
+        }
+
+        .dropdown-text {
+          display: block;
+          padding: 12px 20px;
+          background-color: #f8f9fa;
+          border: 1px solid #ddd;
+          border-radius: 25px;
+          font-size: 16px;
+          color: #333;
+          transition: all 0.3s ease;
+          box-sizing: border-box;
+          width: 100%;
+          text-align: left;
+        }
+
+        .dropdown-icon {
+          position: absolute;
+          right: 15px;
+          top: 50%;
+          transform: translateY(-50%);
+          transition: transform 0.3s ease;
+        }
+
+        .dropdown:hover .dropdown-text {
+          background-color: #e9ecef;
+        }
+
+        .dropdown-content {
+          display: none;
+          position: absolute;
+          background-color: #ffffff;
+          width: 100%;
+          box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+          z-index: 1;
+          border-radius: 8px;
+          overflow: hidden;
+          margin-top: 10px;
+        }
+
+        .dropdown-content a {
+          color: #333;
+          padding: 12px 16px;
+          text-decoration: none;
+          display: block;
+          transition: background-color 0.3s ease;
+        }
+
+        .dropdown-content a:hover {
+          background-color: #f1f3f5;
+        }
+
+        .dropdown.active .dropdown-icon {
+          transform: translateY(-50%) rotate(180deg);
+        }
+
+        .dropdown.active .dropdown-content {
+          display: block;
+          animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+          from { opacity: 0; transform: translateY(-10px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 840px) {
+            .ad-item {
+                min-width: auto;
+            }
+
+            .filter-container {
+              justify-content: flex-start;
+              width: 90%;
+            }
+
+            .search-container, .dropdown {
+              width: 300px;
+              margin: 0 5px;
+            }
+
+            .dropdown-text, #search-input {
+              font-size: 14px;
+            }
+        }
+
+        @media screen and (max-width: 1000px) {
+            .message,
+            .profile {
+                font-size: 17px;
+                margin-right: 15px;
+            }
+
+            .create-button {
+                font-size: 15px;
+            }
+        }
+
+
+        header {
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            height: 50px;
+            background-color: #002F34;
+            color: #fff;
+        }
+
+        .exit {
+            font-size: 18px;
+        }
+
+        .menu-icon {
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .site-name {
+            font-weight: bold;
+            font-size: 24px;
+        }
+
+        .side-menu {
+            display: none;
+            position: fixed;
+            left: -50%;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            background-color: white;
+            transition: 0.3s;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.2);
+            z-index: 5;
+        }
+
+        .side-menu.open {
+            left: 0;
+        }
+
+        .menu-header {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            background-color: #f0f0f0;
+        }
+
+        .close-icon {
+            font-size: 24px;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        .menu-site-name {
+            font-weight: bold;
+        }
+
+        .side-menu ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .side-menu li {
+            padding: 10px 20px;
+        }
+
+        @media screen and (max-width: 670px) {
+            html, body {
+                overflow-x: hidden;
+                width: 100%;
+                position: relative;
+            }
+
+            header {
+                display: flex;
+            }
+
+            .side-menu {
+                display: block;
+            }
+
+            .header {
+                display: none;
+            }
+
+            .filter-container {
+              flex-wrap: wrap;
+              justify-content: space-between;
+            }
+
+            .search-container {
+              width: 100%;
+              margin-bottom: 10px;
+            }
+
+            .dropdown {
+              width: 48%;
+              margin: 5px 0;
+            }
+
+            #search-input {
+              font-size: 16px;
+              padding: 10px 10px 10px 35px;  /* Увеличиваем отступ слева */
+            }
+
+            .search-icon {
+              left: 12px;
+            }
+        }
+
+        @media screen and (max-width: 400px) {
+          .dropdown-text {
+            font-size: 13px;
+          }
+
+          /* #dropdown-category {
+            font-size: 16px;
+          } */
+        }
+
+        @media screen and (max-width: 380px) {
+          #dropdown-category {
+            font-size: 15px;
+          }
+          
+        }
+
+
+    </style>
+</head>
+<body>
+  <div>
+    <div class="header">
+      <div class="logo">
+        <a href="{% url 'main_pg' %}" style="all: unset; cursor: pointer;">TSHOP</a>
+      </div>
+      <div class="message"><a href="{% url 'main_chat_user' %}" style="all: unset; cursor: pointer;">Сообщения</a></div>
+      <div class="profile" id="profileLink">
+          <a href="{% url 'get_post_el' %}" style="all: unset;">Ваш профиль</a>
+          <div class="hidden-content">
+              <div class="profile-block2">
+                  <div class="header2"><a href="{% url 'get_post_el' %}" style="all: unset;">Ваш профиль</a></div>
+                  <div class="content2">
+                      <ul>
+                          <li><a href="{% url 'gener_products' %}" style="all: unset;">Объявления</a></li>
+                          <li><a href="{% url 'main_chat_user' %}" style="all: unset;">Сообщения</a></li>
+                          <li><a href="{% url 'buy_the_post2' %}" style="all: unset;">Платежи</a></li>
+                          <li><button style="all: unset;" onclick="crt_pay_block()">Пополнить баланс</button></li>
+                      </ul>
+                      <hr class="line2">
+                      <div class="balance2">Баланс: {{ request.user|return_bill_quantity }}$</div>
+                      <div class="logout2">
+                        <form method="POST" action="{% url 'log_out' %}">
+                          {% csrf_token %}
+                          <button style="all: unset;">Выход</button>
+                        </form>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+      <form method="POST" action="{% url 'cr_post' %}" style="display: inline; margin: 0;">
+          {% csrf_token %}
+          <button class="create-button">Создать объявление</button>
+      </form>
+    </div>
+
+    <header>
+      <div class="menu-icon">&#9776;</div>
+      <div class="site-name">
+        <a href="{% url 'main_pg' %}" style="all: unset; cursor: pointer;">TSHOP</a>
+      </div>
+      <div class="exit">
+        <form method="POST" action="{% url 'log_out' %}">
+          {% csrf_token %}
+          <button style="all: unset; cursor: pointer;">Выход</button>
+        </form>
+      </div>
+    </header>
+
+    <nav id="sideMenu" class="side-menu">
+      <div class="menu-header">
+          <span class="close-icon">&times;</span>
+          <span class="menu-site-name">
+            <a href="{% url 'main_pg' %}" style="all: unset; cursor: pointer;">TSHOP</a>
+          </span>
+      </div>
+      <ul>
+          <li><a href="{% url 'get_post_el' %}" style="all: unset;">Мой профиль</a></li>
+          <li><a href="{% url 'main_chat_user' %}" style="all: unset;">Сообщения</a></li>
+          <li><a href="{% url 'gener_products' %}" style="all: unset;">Объявления</a></li>
+          <li><a href="{% url 'buy_the_post2' %}" style="all: unset;">Платежи</a></li>
+          <li><button style="all: unset;" onclick="crt_pay_block()">Пополнить баланс</button></li>
+      </ul>
+      <hr>
+      <ul>
+          <li>Баланс: {{ request.user|return_bill_quantity }}$</li>
+          <li>
+            <form method="POST" action="{% url 'log_out' %}">
+              {% csrf_token %}
+              <button style="all: unset;">Выход</button>
+            </form>
+          </li>
+      </ul>
+    </nav>
+
+    <div class="filter-container">
+      <div class="search-container">
+        <input type="text" id="search-input" placeholder="Поиск объявлений">
+        <i class="fas fa-search search-icon"></i>
+      </div>
+      
+      <div class="dropdown" id="category-dropdown">
+        <span class="dropdown-text" id="dropdown-category">Любая категория</span>
+        <i class="fas fa-chevron-down dropdown-icon"></i>
+        <div class="dropdown-content">
+          <a href="#" data-category="all">Любая категория</a>
+          <a href="#" data-category="1">Детский мир</a>
+          <a href="#" data-category="2">Транспорт</a>
+          <a href="#" data-category="3">Животные</a>
+          <a href="#" data-category="4">Мебель</a>
+          <a href="#" data-category="5">Техника</a>
+          <a href="#" data-category="6">Одежды</a>
+          <a href="#" data-category="7">Спорт</a>
+          <a href="#" data-category="8">Работа</a>
+        </div>
+      </div>
+      
+      <div class="dropdown" id="sort-dropdown">
+        <span class="dropdown-text">Сортировать</span>
+        <i class="fas fa-chevron-down dropdown-icon"></i>
+        <div class="dropdown-content">
+          <a href="#" data-category="old">Старые</a>
+          <a href="#" data-category="new">Новые</a>
+          <a href="#" data-category="cheap">Дешевые</a>
+          <a href="#" data-category="expensive">Дорогие</a>
+        </div>
+      </div>
+    </div>
+    <div class="line_adt_pg"></div>
+
+    <h2 style="text-align: center;">Ваши объявления</h2>
+    <div class="block_with_user_products">
+        {% for item in post_nums %}
+            <div class="ad-item" id="ad{{ value_post_categorie|return_item:item|return_item:0 }}" data-nums="{{ item }}"> 
+                <a href="{% url 'posts_page' page_number=value_post_linkn|return_item:item|return_item:0 %}" style="text-decoration: none; color: inherit;">
+                    <img src="{{ value_post_png|return_item:item|return_item:0 }}" alt="Объявление 1" class="ad-image">
+                    <div class="ad-title" id="ad-titleId">{{ value_post_maintext|return_item:item|return_item:0 }}</div>
+                    <div class="ad-price">{{ value_post_price|return_item:item|return_item:0 }}$</div>
+                    <div class="ad-time">Опубликовано: {{ value_post_date|return_item:item|return_item:0|differTime_calculate }}</div>
+                    <div class="ad-city">{{ value_post_city|return_item:item|return_item:0 }}</div>
+                </a>
+            </div>
+        {% endfor %}
+    </div>
+
+    <div id="centeredBlock">
+      <div class="close_bill">
+          <button id="close_bt" onclick="close_bill()" style="background-color: inherit; outline: none; border: none; cursor: pointer;">
+            <img src="/static/images/ctg_cls.jpg" width="100%">
+          </button>
+      </div>
+
+      <div id="pay_bill">
+        <h2 style="text-align: center;"><font face="Arial">Пополнение баланса</font></h2>
+      </div>
+
+      <form id="payment-form" method="POST" action="{% url 'create_checkout' %}" style="display: inline; margin: 0;">
+        {% csrf_token %}
+        <p style="margin-left: 8px;">Введите цену</p>
+        <div class="bill_prc">
+          <!-- <p>Введите цену</p> -->
+          <input id="inp_price" class="inp_price" name="inp_price" placeholder="Введите цену $" style="text-indent: 0;">
+        </div>
+        <p style="margin-left: 8px; color: red;" id="errorText"></p>
+
+        <div class="form-group">
+          <label for="card-element">
+            <p style="margin-left: 8px;">Введите данные вашей карты:</p>
+          </label>
+          <div id="card-element">
+            <!-- Вставь сюда элемент для ввода данных карты -->
+          </div>
+          <div id="card-errors" role="alert" style="margin-left: 8px; color: red;"></div>
+        </div>
+
+        <button id="submit-button" class="submit-button">Оплатить</button>
+     </form>
+    </div>
+  </div>  
+
+  <div id="overway"></div>
+  
+<script src="https://js.stripe.com/v3/"></script>
+<script src="{% static 'js/pay_anim.js' %}"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    var input = document.getElementById('search-input');
+    var name_blocks = document.getElementsByClassName('ad-title');
+    var block = document.getElementsByClassName('ad-item');
+    var dropdowns = document.querySelectorAll('.dropdown');
+    var currentCategory = 'all'; // По умолчанию показываем все категории
+
+    function filterAds() {
+      var inputValue = input.value.toLowerCase();
+      for (var i = 0; i < block.length; i++) {
+        var blockText = name_blocks[i].textContent.toLowerCase();
+        var blockCategory = block[i].id.slice(-1); // Получаем последний символ id (номер категории)
+
+        var matchesSearch = blockText.includes(inputValue);
+        var matchesCategory = currentCategory === 'all' || blockCategory === currentCategory;
+
+        if (matchesSearch && matchesCategory) {
+          block[i].style.display = '';
+        } else {
+          block[i].style.display = 'none';
+        }
+      }
+    }
+
+    input.addEventListener('input', filterAds);
+
+    dropdowns.forEach(dropdown => {
+      const dropdownText = dropdown.querySelector('.dropdown-text');
+      const dropdownContent = dropdown.querySelector('.dropdown-content');
+
+      dropdownText.addEventListener('click', function(e) {
+        e.stopPropagation();
+        dropdown.classList.toggle('active');
+      });
+
+      const links = dropdown.querySelectorAll('.dropdown-content a');
+      links.forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          dropdownText.textContent = this.textContent;
+          dropdown.classList.remove('active');
+          
+          if (this.dataset.category === "cheap") {
+            const adItems = document.querySelectorAll('.ad-item');
+            const sortedItems = Array.from(adItems).sort((a, b) => {
+                const priceA = parseFloat(a.querySelector('.ad-price').textContent);
+                const priceB = parseFloat(b.querySelector('.ad-price').textContent);
+                return priceA - priceB;
+            });
+            const parent = adItems[0].parentNode;
+            sortedItems.forEach(item => parent.appendChild(item));
+          } else if (this.dataset.category === "expensive") {
+            const adItems = document.querySelectorAll('.ad-item');
+            const sortedItems = Array.from(adItems).sort((a, b) => {
+                const priceA = parseFloat(a.querySelector('.ad-price').textContent);
+                const priceB = parseFloat(b.querySelector('.ad-price').textContent);
+                return priceB - priceA; // Сортировка по убыванию цены
+            });
+            const parent = adItems[0].parentNode;
+            sortedItems.forEach(item => parent.appendChild(item));
+          } else if (this.dataset.category === "new") {
+            const adItems = document.querySelectorAll('.ad-item');
+            const sortedAds = Array.from(adItems).sort((a, b) => {
+                const numA = parseInt(a.dataset.nums);
+                const numB = parseInt(b.dataset.nums);
+                return numB - numA; // Сортировка по убыванию числа в data-nums (чем больше, тем новее)
+            });
+            const adContainer = document.querySelector('.block_with_user_products'); // Замените '.ad-container' на ваш класс или id контейнера объявлений
+            adContainer.innerHTML = ''; // Очистить текущий контейнер объявлений
+            sortedAds.forEach(ad => adContainer.appendChild(ad));
+          } else if (this.dataset.category === "old") {
+            const adItems = document.querySelectorAll('.ad-item');
+            const sortedAds = Array.from(adItems).sort((a, b) => {
+                const numA = parseInt(a.dataset.nums);
+                const numB = parseInt(b.dataset.nums);
+                return numA - numB; // Сортировка по убыванию числа в data-nums (чем больше, тем новее)
+            });
+            const adContainer = document.querySelector('.block_with_user_products'); // Замените '.ad-container' на ваш класс или id контейнера объявлений
+            adContainer.innerHTML = ''; // Очистить текущий контейнер объявлений
+            sortedAds.forEach(ad => adContainer.appendChild(ad));
+          } else {
+            currentCategory = this.dataset.category;
+            filterAds();
+          }
+        });
+      });
+
+      document.addEventListener('click', function(e) {
+        if (!dropdown.contains(e.target)) {
+          dropdown.classList.remove('active');
+        }
+      });
+    });
+  });
+</script>
+<script>
+  document.getElementById("submit-button").addEventListener("click", function(event) {
+    var input = document.getElementById("inp_price").value;
+    var errorText = document.getElementById("errorText");
+
+    // Проверяем, было ли что-то введено
+    if (input.trim() === "") {
+        errorText.innerText = "Вы не ввели цену для пополнения!";
+        event.preventDefault(); // Останавливаем отправку формы
+        return;
+    }
+
+    // Проверяем, является ли введенное значение числом
+    if (isNaN(input)) {
+        errorText.innerText = "Пожалуйста, введитие корректную цену!";
+        event.preventDefault(); // Останавливаем отправку формы
+        return;
+    }
+
+    if (!Number.isInteger(Number(input)) || Number(input) <= 0) {
+        errorText.innerText = "Ошибка: Введенное значение должно быть целым положительным числом.";
+        event.preventDefault(); // Останавливаем отправку формы
+        return;
+    }
+
+    if (/^\+|\-/.test(input)) {
+      errorText.innerText = "Пожалуйста, введитие корректную цену!";
+      event.preventDefault(); // Останавливаем отправку формы
+      return;
+    }
+
+    // Если ввод корректен, форма будет отправлена
+  });
+</script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const container = document.getElementById('profileLink');
+        const hiddenContent = document.querySelector('.hidden-content');
+
+        container.addEventListener('mouseover', function() {
+            // hiddenContent.style.display = 'block'; // Показываем блок
+            const height = hiddenContent.scrollHeight + 'px'; // Вычисляем высоту блока
+            hiddenContent.style.maxHeight = height; // Устанавливаем максимальную высоту для плавного раскрытия
+        });
+
+        container.addEventListener('mouseleave', function() {
+            hiddenContent.style.maxHeight = '0'; // Сразу скрываем блок
+        });
+    });
+</script>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+      const menuIcon = document.querySelector('.menu-icon');
+      const closeIcon = document.querySelector('.close-icon');
+      const sideMenu = document.getElementById('sideMenu');
+
+      menuIcon.addEventListener('click', function() {
+          sideMenu.classList.add('open');
+      });
+
+      closeIcon.addEventListener('click', function() {
+          sideMenu.classList.remove('open');
+      });
+
+      document.addEventListener('click', function(event) {
+      // Проверяем, был ли клик вне меню и не по иконке меню
+          if (!sideMenu.contains(event.target) && !menuIcon.contains(event.target)) {
+              sideMenu.classList.remove('open');
+          }
+      });
+  });
+</script>
+<script>
+    let selectedImagesCount = 0;
+    const maxImages = 8;
+
+    function createImageSelector(buttonId, index) {
+        return function() {
+            if (index > 1 && !window[`file_id${index - 1}`]) {
+                alert('Пожалуйста, выберите предыдущую картинку сначала.');
+                return;
+            }
+
+            const chooseImageButton = document.getElementById(buttonId);
+            const imageInput = document.createElement('input');
+
+            imageInput.type = 'file';
+            imageInput.accept = 'image/*';
+            imageInput.style.display = 'none';
+
+            imageInput.click();
+
+            imageInput.addEventListener('change', () => {
+                const file = imageInput.files[0];
+
+                if (!file) return;
+
+                const reader = new FileReader();
+
+                reader.onload = () => {
+                    const imageContainer = document.createElement('div');
+                    imageContainer.style.position = 'relative';
+                    imageContainer.style.width = '100%';
+                    imageContainer.style.height = '100%';
+
+                    const image = document.createElement('img');
+                    window[`img_file${index}`] = image;
+                    window[`file_id${index}`] = reader.result;
+                    image.src = reader.result;
+                    image.style.width = '100%';
+                    image.style.height = '100%';
+                    image.style.objectFit = 'cover';
+
+                    imageContainer.appendChild(image);
+
+                    const overlay = document.createElement('div');
+                    overlay.style.position = 'absolute';
+                    overlay.style.top = '0';
+                    overlay.style.left = '0';
+                    overlay.style.width = '100%';
+                    overlay.style.height = '100%';
+                    overlay.style.backgroundColor = 'rgba(0, 0, 0, 0.5)';
+                    imageContainer.appendChild(overlay);
+
+                    const buttonContainer = chooseImageButton.parentElement;
+                    buttonContainer.innerHTML = '';
+                    buttonContainer.appendChild(imageContainer);
+
+                    // Удаляем иконку удаления со всех картинок
+                    document.querySelectorAll('.delete-icon').forEach(icon => icon.remove());
+
+                    // Добавляем иконку удаления только к текущей картинке
+                    addDeleteIcon(imageContainer, index);
+
+                    selectedImagesCount++;
+                };
+
+                reader.readAsDataURL(file);
+            });
+
+            document.body.appendChild(imageInput);
+        };
+    }
+
+    function addDeleteIcon(container, index) {
+        const deleteIcon = document.createElement('div');
+        deleteIcon.className = 'delete-icon';
+        deleteIcon.innerHTML = '&#128465;'; // Иконка мусорной корзины
+        deleteIcon.style.position = 'absolute';
+        deleteIcon.style.top = '50%';
+        deleteIcon.style.left = '50%';
+        deleteIcon.style.transform = 'translate(-50%, -50%)';
+        deleteIcon.style.backgroundColor = 'rgba(255, 255, 255, 0.7)';
+        deleteIcon.style.borderRadius = '50%';
+        deleteIcon.style.width = '30px';
+        deleteIcon.style.height = '30px';
+        deleteIcon.style.display = 'flex';
+        deleteIcon.style.justifyContent = 'center';
+        deleteIcon.style.alignItems = 'center';
+        deleteIcon.style.cursor = 'pointer';
+        deleteIcon.style.fontSize = '20px';
+        deleteIcon.style.zIndex = '10';
+
+        deleteIcon.addEventListener('click', (e) => {
+            e.stopPropagation();
+            resetImage(container.parentElement, index);
+        });
+
+        container.appendChild(deleteIcon);
+    }
+
+    function resetImage(container, index) {
+        const imageSrc = 'https://yastatic.net/s3/fiji-static/_/BhSOy0uVxgiuSYKBBKCi2JGQy6U.png';
+        const buttonId = `choose-image${selectedImagesCount}`;
+        const onclickFunctionName = `cr_post${selectedImagesCount}`;
+
+        // Формируем строку HTML с обработчиком onclick
+        const buttonHTML = `
+            <button id="${buttonId}" onclick="${onclickFunctionName}()">
+                <img src="${imageSrc}" style="width: 100%; height: 100%; object-fit: cover;" />
+            </button>
+        `;
+
+        // Очистка контейнера и добавление HTML с кнопкой
+        container.innerHTML = buttonHTML;
+
+        delete window[`img_file${index}`];
+        delete window[`file_id${index}`];
+
+        selectedImagesCount--;
+
+        // Удаляем все иконки корзины
+        document.querySelectorAll('.delete-icon').forEach(icon => icon.remove());
+
+
+        if (selectedImagesCount > 0) {
+            const photosItem = document.querySelectorAll('.photos_item');
+            const targetContainer = photosItem[selectedImagesCount-1].querySelector('div');
+            addDeleteIcon(targetContainer, selectedImagesCount);
+        }
+    }
+
+    for (let i = 1; i <= 8; i++) {
+        window[`cr_post${i}`] = createImageSelector(`choose-image${i}`, i);
+    }
+</script>
+</body>
+</html>
